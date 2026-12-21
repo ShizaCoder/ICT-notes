@@ -7,12 +7,20 @@
       "id": "mock-q001",
       "topic": "L03",
       "question": "In a Windows path, what does the symbol .. mean?",
+      "question_ru": "Что означает символ .. в пути Windows?",
       "options": [
         "The current folder",
         "All files in the current folder",
         "The home folder of the user",
         "The root of the drive",
         "One level up (the parent folder)"
+      ],
+      "options_ru": [
+        "Текущую папку",
+        "Все файлы в текущей папке",
+        "Домашнюю папку пользователя",
+        "Корневой каталог диска",
+        "На один уровень вверх (родительскую папку)"
       ],
       "correct": 4,
       "explanation": "Обозначение .. (две точки) в путях Windows и Unix всегда указывает на родительский каталог — на один уровень выше текущего. Одна точка (.) означает текущую папку."
@@ -21,7 +29,15 @@
       "id": "mock-q002",
       "topic": "L03",
       "question": "You are in C:\\Users\\student\\Documents and run the command cd ..\\Downloads (the folder Downloads exists). In which folder are you now?",
+      "question_ru": "Вы находитесь в C:\\Users\\student\\Documents и выполняете команду cd ..\\Downloads (папка Downloads существует). В какой папке вы теперь находитесь?",
       "options": [
+        "C:\\Users\\student\\Downloads",
+        "C:\\Users\\student",
+        "C:\\Downloads",
+        "C:\\Users\\Downloads",
+        "C:\\Users\\student\\Documents\\Downloads"
+      ],
+      "options_ru": [
         "C:\\Users\\student\\Downloads",
         "C:\\Users\\student",
         "C:\\Downloads",
@@ -35,7 +51,15 @@
       "id": "mock-q003",
       "topic": "L03",
       "question": "Which single Windows cmd command creates the nested folders reports\\2026\\Q1 at once?",
+      "question_ru": "Какая одна команда Windows cmd создаёт вложенные папки reports\\2026\\Q1 за один раз?",
       "options": [
+        "cd reports\\2026\\Q1",
+        "type nul > reports\\2026\\Q1",
+        "mkdir reports\\2026\\Q1",
+        "dir /b reports\\2026\\Q1",
+        "notepad reports\\2026\\Q1"
+      ],
+      "options_ru": [
         "cd reports\\2026\\Q1",
         "type nul > reports\\2026\\Q1",
         "mkdir reports\\2026\\Q1",
@@ -49,7 +73,15 @@
       "id": "mock-q004",
       "topic": "L03",
       "question": "On macOS, the command mv credentials.txt passwords.txt is run in one folder. Which Windows cmd command has the same effect?",
+      "question_ru": "На macOS в одной папке выполнена команда mv credentials.txt passwords.txt. Какая команда Windows cmd даёт тот же эффект?",
       "options": [
+        "del credentials.txt passwords.txt",
+        "copy credentials.txt passwords.txt",
+        "type credentials.txt passwords.txt",
+        "ren credentials.txt passwords.txt",
+        "xcopy credentials.txt passwords.txt /E"
+      ],
+      "options_ru": [
         "del credentials.txt passwords.txt",
         "copy credentials.txt passwords.txt",
         "type credentials.txt passwords.txt",
@@ -63,7 +95,15 @@
       "id": "mock-q005",
       "topic": "L03",
       "question": "An administrator wants to see only the 5 newest (last) lines of the file log.txt in PowerShell. Which command should be used?",
+      "question_ru": "Администратор хочет увидеть только 5 самых новых (последних) строк файла log.txt в PowerShell. Какую команду следует использовать?",
       "options": [
+        "more log.txt",
+        "Get-Content log.txt -Wait",
+        "Select-String \"5\" log.txt",
+        "type log.txt",
+        "Get-Content log.txt -Tail 5"
+      ],
+      "options_ru": [
         "more log.txt",
         "Get-Content log.txt -Wait",
         "Select-String \"5\" log.txt",
@@ -77,12 +117,20 @@
       "id": "mock-q006",
       "topic": "L03",
       "question": "Why is the command del draft.txt more risky than deleting draft.txt in File Explorer?",
+      "question_ru": "Почему команда del draft.txt опаснее, чем удаление draft.txt в Проводнике (File Explorer)?",
       "options": [
         "It usually deletes the file permanently, skipping the Recycle Bin",
         "It moves the file to the Recycle Bin of another user",
         "It deletes the file on every drive of the computer",
         "It deletes every file in the current folder",
         "It deletes the folder together with the file"
+      ],
+      "options_ru": [
+        "Обычно она удаляет файл навсегда, минуя Корзину (Recycle Bin)",
+        "Она перемещает файл в Корзину другого пользователя",
+        "Она удаляет файл на каждом диске компьютера",
+        "Она удаляет все файлы в текущей папке",
+        "Она удаляет папку вместе с файлом"
       ],
       "correct": 0,
       "explanation": "Команда del удаляет файл напрямую через файловую систему, минуя Корзину (Recycle Bin), поэтому случайно удалённый файл нельзя просто восстановить из неё."
@@ -91,7 +139,15 @@
       "id": "mock-q007",
       "topic": "L03",
       "question": "Which Windows cmd command removes the folder old_folder together with everything inside it, without asking for confirmation?",
+      "question_ru": "Какая команда Windows cmd удаляет папку old_folder вместе со всем её содержимым без запроса подтверждения?",
       "options": [
+        "ren /s /q old_folder",
+        "rmdir /s /q old_folder",
+        "rmdir old_folder",
+        "type nul > old_folder",
+        "mkdir /s /q old_folder"
+      ],
+      "options_ru": [
         "ren /s /q old_folder",
         "rmdir /s /q old_folder",
         "rmdir old_folder",
@@ -105,7 +161,15 @@
       "id": "mock-q008",
       "topic": "L03",
       "question": "Which Windows cmd command searches for the word \"admin\" inside all .txt files of the current folder and all its subfolders, ignoring upper/lower case?",
+      "question_ru": "Какая команда Windows cmd ищет слово \"admin\" во всех файлах .txt в текущей папке и во всех её подпапках без учёта регистра?",
       "options": [
+        "type /s /i \"admin\" *.txt",
+        "findstr \"admin\" *.txt",
+        "more /s /i \"admin\" *.txt",
+        "findstr /s /i \"admin\" *.txt",
+        "dir /s /i \"admin\" *.txt"
+      ],
+      "options_ru": [
         "type /s /i \"admin\" *.txt",
         "findstr \"admin\" *.txt",
         "more /s /i \"admin\" *.txt",
@@ -119,12 +183,20 @@
       "id": "mock-q009",
       "topic": "L03",
       "question": "How do file permissions in Windows (NTFS, managed with icacls) differ from the Unix model managed with chmod?",
+      "question_ru": "Чем права доступа к файлам в Windows (NTFS, управляются через icacls) отличаются от модели Unix, управляемой через chmod?",
       "options": [
         "Windows stores permissions inside the file name",
         "Windows uses the owner–group–everyone model; Unix sets permissions per user or group",
         "Windows sets permissions per user or group; Unix uses the owner–group–everyone model",
         "Both systems give every user full control of every file",
         "Windows has no file permissions; only Unix has them"
+      ],
+      "options_ru": [
+        "Windows хранит права доступа внутри имени файла",
+        "Windows использует модель владелец–группа–все; Unix задаёт права для каждого пользователя или группы",
+        "Windows задаёт права для каждого пользователя или группы; Unix использует модель владелец–группа–все",
+        "Обе системы дают каждому пользователю полный контроль над каждым файлом",
+        "В Windows нет прав доступа к файлам; они есть только в Unix"
       ],
       "correct": 2,
       "explanation": "NTFS в Windows использует списки контроля доступа (ACL) для конкретных пользователей и групп (управляется icacls). В Unix/macOS (chmod) применяется модель owner–group–others."
@@ -133,12 +205,20 @@
       "id": "mock-q010",
       "topic": "L03",
       "question": "Why can the command history (doskey /history, history) be a security risk?",
+      "question_ru": "Почему история команд (doskey /history, history) может представлять угрозу безопасности?",
       "options": [
         "It changes the permissions of every file that was opened",
         "It is sent by e-mail to every user of the computer",
         "It is encrypted, so the owner cannot read it",
         "It automatically deletes files that were typed in commands",
         "It is stored in plain text, including any password typed as an argument"
+      ],
+      "options_ru": [
+        "Она изменяет права доступа каждого открытого файла",
+        "Она отправляется по электронной почте каждому пользователю компьютера",
+        "Она зашифрована, поэтому владелец не может её прочитать",
+        "Она автоматически удаляет файлы, указанные в командах",
+        "Она хранится открытым текстом, включая любой пароль, введённый как аргумент"
       ],
       "correct": 4,
       "explanation": "История команд хранится открытым текстом, поэтому любой пароль, токен или ключ API, переданный аргументом команды, остаётся видимым в файле истории."
@@ -147,12 +227,20 @@
       "id": "mock-q011",
       "topic": "L04",
       "question": "A price is stored as text (' 250' with a space in front). What does SUM do with this cell?",
+      "question_ru": "Цена сохранена как текст (' 250' с пробелом впереди). Что сделает функция SUM с этой ячейкой?",
       "options": [
         "Stops calculating and deletes the cell",
         "Converts it to the number 250 automatically",
         "Shows the error #VALUE!",
         "Ignores it silently, without any error message",
         "Shows the error #NAME?"
+      ],
+      "options_ru": [
+        "Остановит вычисление и удалит ячейку",
+        "Автоматически преобразует её в число 250",
+        "Покажет ошибку #VALUE!",
+        "Тихо проигнорирует её без какого-либо сообщения об ошибке",
+        "Покажет ошибку #NAME?"
       ],
       "correct": 3,
       "explanation": "Функция SUM автоматически игнорирует текстовые значения (даже если это число с пробелом впереди) и не выводит ошибку, что приводит к незаметно заниженной сумме."
@@ -161,12 +249,20 @@
       "id": "mock-q012",
       "topic": "L04",
       "question": "One price cell in a range is empty. How do AVERAGE and SUM treat this empty cell?",
+      "question_ru": "Одна ячейка с ценой в диапазоне пуста. Как функции AVERAGE и SUM обрабатывают эту пустую ячейку?",
       "options": [
         "Both count it as 0 when calculating the average and the total",
         "AVERAGE counts it as 0; SUM shows #VALUE!",
         "Both show #DIV/0!",
         "AVERAGE shows #VALUE!; SUM counts it as 0",
         "AVERAGE skips it; SUM counts it as 0"
+      ],
+      "options_ru": [
+        "Обе считают её за 0 при расчёте среднего и суммы",
+        "AVERAGE считает её за 0; SUM показывает #VALUE!",
+        "Обе показывают #DIV/0!",
+        "AVERAGE показывает #VALUE!; SUM считает её за 0",
+        "AVERAGE пропускает её; SUM считает её за 0"
       ],
       "correct": 4,
       "explanation": "Пустую ячейку AVERAGE пропускает (не включает в делитель), а в SUM её вклад равен 0 (сумма не увеличивается)."
@@ -175,7 +271,15 @@
       "id": "mock-q013",
       "topic": "L04",
       "question": "Cell D3 contains the formula =C3*$F$2. The formula is copied down to D7. What formula is in D7?",
+      "question_ru": "Ячейка D3 содержит формулу =C3*$F$2. Формулу копируют вниз в D7. Какая формула окажется в D7?",
       "options": [
+        "=C7*$F$2",
+        "=C7*$F$7",
+        "=C7*$F$6",
+        "=C3*$F$2",
+        "=C7*F6"
+      ],
+      "options_ru": [
         "=C7*$F$2",
         "=C7*$F$7",
         "=C7*$F$6",
@@ -189,12 +293,20 @@
       "id": "mock-q014",
       "topic": "L04",
       "question": "The spreadsheet below is given. Cell E4 contains the formula =D4*B1 (without $). It is copied down to E5 and E6. What do E5 and E6 show?",
+      "question_ru": "Дана электронная таблица ниже. Ячейка E4 содержит формулу =D4*B1 (без $). Её копируют вниз в E5 и E6. Что покажут E5 и E6?",
       "image": "assets/mock100/image1.png",
       "options": [
         "#REF!",
         "The correct VAT, because B1 is used in every row",
         "#DIV/0!",
         "0, without any error message",
+        "#VALUE!"
+      ],
+      "options_ru": [
+        "#REF!",
+        "Правильный НДС (VAT), потому что B1 используется в каждой строке",
+        "#DIV/0!",
+        "0, без какого-либо сообщения об ошибке",
         "#VALUE!"
       ],
       "correct": 3,
@@ -204,12 +316,20 @@
       "id": "mock-q015",
       "topic": "L04",
       "question": "Column B should contain only prices. Every cell of B2:B101 is filled, and no cell contains a word or an error. =COUNT(B2:B101) returns 80 and =COUNTA(B2:B101) returns 100. What explains the difference?",
+      "question_ru": "Столбец B должен содержать только цены. Каждая ячейка B2:B101 заполнена, и ни одна не содержит слова или ошибки. =COUNT(B2:B101) возвращает 80, а =COUNTA(B2:B101) возвращает 100. Что объясняет разницу?",
       "options": [
         "COUNTA counts every number twice",
         "COUNT counts only positive numbers",
         "20 rows are duplicates",
         "20 prices are stored as text",
         "20 cells are empty"
+      ],
+      "options_ru": [
+        "COUNTA считает каждое число дважды",
+        "COUNT считает только положительные числа",
+        "20 строк — дубликаты",
+        "20 цен сохранены как текст",
+        "20 ячеек пустые"
       ],
       "correct": 3,
       "explanation": "COUNT считает только числовые ячейки (80), а COUNTA — все непустые ячейки (100). Разница в 20 означает, что 20 цен сохранены как текст."
@@ -218,8 +338,16 @@
       "id": "mock-q016",
       "topic": "L04",
       "question": "The spreadsheet below is given. What does =SUMIF(A2:A6,\"Phone\",E2:E6) return?",
+      "question_ru": "Дана электронная таблица ниже. Что вернёт =SUMIF(A2:A6,\"Phone\",E2:E6)?",
       "image": "assets/mock100/image2.png",
       "options": [
+        "2790",
+        "750",
+        "2000",
+        "2",
+        "375"
+      ],
+      "options_ru": [
         "2790",
         "750",
         "2000",
@@ -233,8 +361,16 @@
       "id": "mock-q017",
       "topic": "L04",
       "question": "The spreadsheet below is given. What does =SUMIFS(C2:C6,A2:A6,\"Laptop\",B2:B6,\"Almaty\") return?",
+      "question_ru": "Дана электронная таблица ниже. Что вернёт =SUMIFS(C2:C6,A2:A6,\"Laptop\",B2:B6,\"Almaty\")?",
       "image": "assets/mock100/image3.png",
       "options": [
+        "1670",
+        "685",
+        "1370",
+        "1870",
+        "2"
+      ],
+      "options_ru": [
         "1670",
         "685",
         "1370",
@@ -248,8 +384,16 @@
       "id": "mock-q018",
       "topic": "L04",
       "question": "The spreadsheet below is given. What does cell F2 return?",
+      "question_ru": "Дана электронная таблица ниже. Что вернёт ячейка F2?",
       "image": "assets/mock100/image4.png",
       "options": [
+        "Small",
+        "Large",
+        "#VALUE!",
+        "500",
+        "TRUE"
+      ],
+      "options_ru": [
         "Small",
         "Large",
         "#VALUE!",
@@ -263,12 +407,20 @@
       "id": "mock-q019",
       "topic": "L04",
       "question": "A formula suddenly shows #REF!. What is the usual cause?",
+      "question_ru": "Формула внезапно показывает #REF!. Какова обычная причина?",
       "options": [
         "A row or column that the formula used was deleted",
         "Text is used where a number is needed",
         "The function name is spelled wrong",
         "VLOOKUP found no match",
         "There is division by an empty cell"
+      ],
+      "options_ru": [
+        "Строка или столбец, которые использовала формула, были удалены",
+        "Текст используется там, где нужно число",
+        "Имя функции написано с ошибкой",
+        "VLOOKUP не нашёл совпадения",
+        "Выполняется деление на пустую ячейку"
       ],
       "correct": 0,
       "explanation": "Ошибка #REF! (invalid reference) возникает, когда ссылка в формуле становится недействительной — чаще всего после удаления строки или столбца, на которые она ссылалась."
@@ -277,12 +429,20 @@
       "id": "mock-q020",
       "topic": "L04",
       "question": "A manager asks: \"How are order values spread — how big is a typical order?\" Which chart answers this question?",
+      "question_ru": "Менеджер спрашивает: «Как распределены суммы заказов — каков типичный размер заказа?» Какая диаграмма отвечает на этот вопрос?",
       "options": [
         "Scatter graph",
         "Histogram",
         "Stacked bar chart",
         "Line chart",
         "Pie chart"
+      ],
+      "options_ru": [
+        "Точечная диаграмма (Scatter graph)",
+        "Гистограмма (Histogram)",
+        "Столбчатая диаграмма с накоплением (Stacked bar chart)",
+        "Линейный график (Line chart)",
+        "Круговая диаграмма (Pie chart)"
       ],
       "correct": 1,
       "explanation": "Гистограмма (histogram) разбивает числовые значения на интервалы (bins) и показывает распределение — где сосредоточено большинство заказов и каков типичный чек."
@@ -291,6 +451,7 @@
       "id": "mock-q021",
       "topic": "L04",
       "question": "Look at the bar chart below. What is wrong with it?",
+      "question_ru": "Посмотрите на столбчатую диаграмму ниже. Что с ней не так?",
       "image": "assets/mock100/image5.png",
       "options": [
         "Its bars are sorted largest first, although they must go smallest first",
@@ -299,6 +460,13 @@
         "It has no legend, although a legend is needed for one data series",
         "The vertical axis does not start at zero, so small differences look large"
       ],
+      "options_ru": [
+        "Столбцы отсортированы от большего к меньшему, а должны идти от меньшего к большему",
+        "Она сравнивает магазины, что всегда нужно показывать круговой диаграммой",
+        "Она нарисована плоской, а столбчатые диаграммы должны быть 3-D, чтобы показывать различия",
+        "У неё нет легенды, хотя легенда нужна для одного ряда данных",
+        "Вертикальная ось начинается не с нуля, поэтому небольшие различия выглядят огромными"
+      ],
       "correct": 4,
       "explanation": "Вертикальная ось Y начинается с 95, а не с 0. Из-за обрезанной оси разница между 107 и 98 визуально кажется огромной, хотя на деле она составляет менее 10%."
     },
@@ -306,12 +474,20 @@
       "id": "mock-q022",
       "topic": "L04",
       "question": "Four sales values are 420, 310, 300 and 290. Why is a bar chart better than a pie chart for ranking them?",
+      "question_ru": "Четыре значения продаж равны 420, 310, 300 и 290. Почему столбчатая диаграмма лучше круговой для их ранжирования?",
       "options": [
         "A bar chart always starts at 100, which makes differences visible",
         "The eye compares lengths well and angles badly, so 310, 300 and 290 look identical as slices",
         "A pie chart can show only two values",
         "A pie chart cannot show a title or labels",
         "A bar chart automatically calculates the median"
+      ],
+      "options_ru": [
+        "Столбчатая диаграмма всегда начинается со 100, что делает различия заметными",
+        "Глаз хорошо сравнивает длины и плохо — углы, поэтому сектора 310, 300 и 290 выглядят одинаковыми",
+        "Круговая диаграмма может показать только два значения",
+        "Круговая диаграмма не может отображать заголовок или подписи",
+        "Столбчатая диаграмма автоматически вычисляет медиану"
       ],
       "correct": 1,
       "explanation": "Человеческий глаз точно сравнивает длины (столбчатая диаграмма), но плохо различает близкие углы и площади секторов, поэтому 310, 300 и 290 на круговой диаграмме выглядят почти одинаково."
@@ -320,12 +496,20 @@
       "id": "mock-q023",
       "topic": "L05",
       "question": "A student can have several phone numbers. What type of attribute is \"phone\", and how is it stored?",
+      "question_ru": "У студента может быть несколько номеров телефона. Какого типа атрибут \"phone\" и как он хранится?",
       "options": [
         "Multi-valued — in a separate table (e.g. student_phones)",
         "Key attribute — as the PRIMARY KEY of students",
         "Composite — split into several columns",
         "Simple — in one column of students",
         "Derived — not stored, calculated in SQL"
+      ],
+      "options_ru": [
+        "Многозначный (Multi-valued) — в отдельной таблице (например, student_phones)",
+        "Ключевой атрибут (Key attribute) — как PRIMARY KEY таблицы students",
+        "Составной (Composite) — разделённый на несколько столбцов",
+        "Простой (Simple) — в одном столбце таблицы students",
+        "Производный (Derived) — не хранится, вычисляется в SQL"
       ],
       "correct": 0,
       "explanation": "У одного студента может быть несколько номеров — это многозначный атрибут (multi-valued). В реляционной модели он выносится в отдельную таблицу (например, student_phones) со ссылкой FK на students."
@@ -334,12 +518,20 @@
       "id": "mock-q024",
       "topic": "L05",
       "question": "Which statement about a foreign key is correct?",
+      "question_ru": "Какое утверждение о внешнем ключе (foreign key) верно?",
       "options": [
         "It identifies each row of its own table, like an ID number",
         "A table can have exactly one foreign key, placed on the 'one' side",
         "Its values must be unique, and it can never be NULL in any row",
         "Its values may repeat, and it may be NULL if the link is optional",
         "It can never be NULL, because it always points to a parent row"
+      ],
+      "options_ru": [
+        "Он идентифицирует каждую строку своей собственной таблицы, как ID",
+        "Таблица может иметь ровно один внешний ключ, размещённый на стороне «один»",
+        "Его значения должны быть уникальными, и он никогда не может быть NULL ни в одной строке",
+        "Его значения могут повторяться, и он может быть NULL, если связь необязательная",
+        "Он никогда не может быть NULL, потому что всегда указывает на родительскую строку"
       ],
       "correct": 3,
       "explanation": "Внешний ключ (FK) ссылается на PK родительской таблицы: его значения могут повторяться (связь 1:N) и могут быть NULL, если связь необязательная."
@@ -348,12 +540,20 @@
       "id": "mock-q025",
       "topic": "L05",
       "question": "A reader can borrow many books, and a book can be borrowed by many readers over time. How is this relationship stored in a relational database?",
+      "question_ru": "Читатель может брать много книг, и одну книгу со временем могут брать много читателей. Как эта связь хранится в реляционной базе данных?",
       "options": [
         "With a UNIQUE constraint on the book title",
         "With a foreign key in the readers table only",
         "With a foreign key in the books table only",
         "In a junction table with two foreign keys (to readers and to books)",
         "By merging readers and books into one table"
+      ],
+      "options_ru": [
+        "С помощью ограничения UNIQUE на названии книги",
+        "С помощью внешнего ключа только в таблице readers",
+        "С помощью внешнего ключа только в таблице books",
+        "В связующей таблице с двумя внешними ключами (к readers и к books)",
+        "Путём объединения readers и books в одну таблицу"
       ],
       "correct": 3,
       "explanation": "Связь «многие-ко-многим» (M:N) реализуется через связующую таблицу (junction/bridge table), содержащую два внешних ключа — к readers и к books."
@@ -362,6 +562,7 @@
       "id": "mock-q026",
       "topic": "L05",
       "question": "Read the ER diagram below (crow's foot notation). What does it state?",
+      "question_ru": "Прочитайте ER-диаграмму ниже (нотация crow's foot). Что она утверждает?",
       "image": "assets/mock100/image6.png",
       "options": [
         "A customer has zero or many orders; each order has exactly one customer",
@@ -370,6 +571,13 @@
         "A customer has exactly one order; an order has zero or many customers",
         "Customers and orders are in an M:N relationship"
       ],
+      "options_ru": [
+        "У клиента ноль или много заказов; у каждого заказа ровно один клиент",
+        "У клиента один или много заказов; у заказа ноль или один клиент",
+        "У каждого клиента ровно один заказ, и у каждого заказа ровно один клиент",
+        "У клиента ровно один заказ; у заказа ноль или много клиентов",
+        "Клиенты и заказы находятся в связи M:N"
+      ],
       "correct": 0,
       "explanation": "В нотации Crow's Foot символ || у Customer означает «ровно один» (exactly one), а символ O< у Order — «ноль или много» (zero or many)."
     },
@@ -377,12 +585,20 @@
       "id": "mock-q027",
       "topic": "L05",
       "question": "To which group of SQL commands do GRANT and REVOKE belong?",
+      "question_ru": "К какой группе SQL-команд относятся GRANT и REVOKE?",
       "options": [
         "TCL — transactions (all or nothing)",
         "DQL — query (reads the data)",
         "DDL — definition (builds the structure)",
         "DML — manipulation (changes the rows)",
         "DCL — control (who may do what)"
+      ],
+      "options_ru": [
+        "TCL — транзакции (всё или ничего)",
+        "DQL — запросы (чтение данных)",
+        "DDL — определение (создание структуры)",
+        "DML — манипулирование (изменение строк)",
+        "DCL — управление доступом (кто и что может делать)"
       ],
       "correct": 4,
       "explanation": "GRANT и REVOKE управляют правами доступа пользователей к объектам БД и относятся к группе DCL (Data Control Language)."
@@ -391,8 +607,16 @@
       "id": "mock-q028",
       "topic": "L05",
       "question": "The table is created as follows. Which column may be left empty (NULL) when a row is inserted?",
+      "question_ru": "Таблица создана следующим образом. Какой столбец можно оставить пустым (NULL) при вставке строки?",
       "code": "CREATE TABLE teachers (\n    teacher_id  INTEGER PRIMARY KEY,\n    email       VARCHAR(100) NOT NULL UNIQUE,\n    last_name   VARCHAR(50)  NOT NULL,\n    phone       VARCHAR(20),\n    hire_date   DATE         NOT NULL\n);",
       "options": [
+        "hire_date",
+        "last_name",
+        "email",
+        "teacher_id",
+        "phone"
+      ],
+      "options_ru": [
         "hire_date",
         "last_name",
         "email",
@@ -406,8 +630,16 @@
       "id": "mock-q029",
       "topic": "L05",
       "question": "The table below is empty. Each INSERT statement is run separately on the empty table. Which statement succeeds?",
+      "question_ru": "Таблица ниже пуста. Каждый оператор INSERT выполняется отдельно на пустой таблице. Какой из них выполнится успешно?",
       "code": "CREATE TABLE products (\n    product_id INTEGER PRIMARY KEY,\n    name       VARCHAR(50) NOT NULL,\n    price      DECIMAL(10,2) CHECK (price > 0)\n);",
       "options": [
+        "INSERT INTO products VALUES (5, NULL, NULL);",
+        "INSERT INTO products VALUES (3, 'Bag', -5);",
+        "INSERT INTO products VALUES (1, 'Pen', NULL);",
+        "INSERT INTO products VALUES (4, NULL, 10);",
+        "INSERT INTO products VALUES (2, 'Book', 0);"
+      ],
+      "options_ru": [
         "INSERT INTO products VALUES (5, NULL, NULL);",
         "INSERT INTO products VALUES (3, 'Bag', -5);",
         "INSERT INTO products VALUES (1, 'Pen', NULL);",
@@ -421,8 +653,16 @@
       "id": "mock-q030",
       "topic": "L05",
       "question": "The table enrollments below has PRIMARY KEY (student_id, course_id, semester). Which new row (student_id, course_id, semester, grade) is rejected?",
+      "question_ru": "Таблица enrollments ниже имеет PRIMARY KEY (student_id, course_id, semester). Какая новая строка (student_id, course_id, semester, grade) будет отклонена?",
       "image": "assets/mock100/image7.png",
       "options": [
+        "(5, 3, '2027-summer', 75)",
+        "(6, 3, '2027-spring', 72)",
+        "(6, 4, '2026-fall', 88)",
+        "(7, 3, '2026-fall', 60)",
+        "(5, 4, '2026-fall', 90)"
+      ],
+      "options_ru": [
         "(5, 3, '2027-summer', 75)",
         "(6, 3, '2027-spring', 72)",
         "(6, 4, '2026-fall', 88)",
@@ -436,12 +676,20 @@
       "id": "mock-q031",
       "topic": "L05",
       "question": "What does the statement UPDATE enrollments SET grade = 0; do?",
+      "question_ru": "Что делает оператор UPDATE enrollments SET grade = 0; ?",
       "options": [
         "Sets to 0 only the grades that are NULL",
         "Fails, because UPDATE always needs WHERE",
         "Sets the grade of every row in enrollments to 0",
         "Sets the grade to 0 only in the first row",
         "Deletes the table enrollments"
+      ],
+      "options_ru": [
+        "Устанавливает 0 только для тех оценок, которые равны NULL",
+        "Завершается ошибкой, потому что UPDATE всегда требует WHERE",
+        "Устанавливает grade равным 0 во всех строках таблицы enrollments",
+        "Устанавливает grade равным 0 только в первой строке",
+        "Удаляет таблицу enrollments"
       ],
       "correct": 2,
       "explanation": "Оператор UPDATE без условия WHERE изменяет указанный столбец во всех строках таблицы enrollments."
@@ -450,8 +698,16 @@
       "id": "mock-q032",
       "topic": "L05",
       "question": "The table enrollments is shown below. What does SELECT COUNT(*) FROM enrollments WHERE grade BETWEEN 70 AND 89; return?",
+      "question_ru": "Таблица enrollments показана ниже. Что вернёт SELECT COUNT(*) FROM enrollments WHERE grade BETWEEN 70 AND 89; ?",
       "image": "assets/mock100/image8.png",
       "options": [
+        "5",
+        "2",
+        "3",
+        "4",
+        "7"
+      ],
+      "options_ru": [
         "5",
         "2",
         "3",
@@ -465,12 +721,20 @@
       "id": "mock-q033",
       "topic": "L05",
       "question": "SQL is called a declarative language. What does this mean?",
+      "question_ru": "SQL называют декларативным языком. Что это значит?",
       "options": [
         "SQL works only with data declared as text",
         "Every SQL command must be declared before the table is created",
         "You describe WHAT data you want, and the database decides HOW to get it",
         "You must describe every step the database takes to find the data",
         "SQL can only declare tables, not read data"
+      ],
+      "options_ru": [
+        "SQL работает только с данными, объявленными как текст",
+        "Каждую команду SQL нужно объявить до создания таблицы",
+        "Вы описываете, КАКИЕ данные вам нужны, а база данных решает, КАК их получить",
+        "Вы должны описать каждый шаг, который база данных выполняет для поиска данных",
+        "SQL может только объявлять таблицы, но не читать данные"
       ],
       "correct": 2,
       "explanation": "Декларативный язык позволяет описать, ЧТО нужно получить (результат), а оптимизатор СУБД сам решает, КАК выполнить запрос."
@@ -479,6 +743,7 @@
       "id": "mock-q034",
       "topic": "L05",
       "question": "The table enrollments is shown below. Which course_id values does the query return?",
+      "question_ru": "Таблица enrollments показана ниже. Какие значения course_id вернёт запрос?",
       "image": "assets/mock100/image9.png",
       "code": "SELECT course_id, COUNT(*) AS n\nFROM enrollments\nGROUP BY course_id\nHAVING COUNT(*) >= 3;",
       "options": [
@@ -488,6 +753,13 @@
         "Only 1",
         "2 and 3"
       ],
+      "options_ru": [
+        "Только 3",
+        "1 и 3",
+        "1, 2 и 3",
+        "Только 1",
+        "2 и 3"
+      ],
       "correct": 1,
       "explanation": "Сгруппируем строки по course_id: курс 1 встречается 3 раза, курс 2 — 2 раза, курс 3 — 4 раза. Условию HAVING COUNT(*) >= 3 удовлетворяют курсы 1 и 3."
     },
@@ -495,7 +767,15 @@
       "id": "mock-q035",
       "topic": "L05",
       "question": "A query uses SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY and LIMIT. In which order does the database EXECUTE these clauses?",
+      "question_ru": "Запрос использует SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY и LIMIT. В каком порядке база данных ВЫПОЛНЯЕТ эти операторы?",
       "options": [
+        "FROM → GROUP BY → WHERE → HAVING → SELECT → ORDER BY → LIMIT",
+        "FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT",
+        "FROM → WHERE → SELECT → GROUP BY → HAVING → ORDER BY → LIMIT",
+        "SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT",
+        "FROM → WHERE → GROUP BY → SELECT → HAVING → LIMIT → ORDER BY"
+      ],
+      "options_ru": [
         "FROM → GROUP BY → WHERE → HAVING → SELECT → ORDER BY → LIMIT",
         "FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT",
         "FROM → WHERE → SELECT → GROUP BY → HAVING → ORDER BY → LIMIT",
@@ -509,6 +789,7 @@
       "id": "mock-q036",
       "topic": "L05",
       "question": "The tables courses and enrollments are shown below. What is the result of the query?",
+      "question_ru": "Таблицы courses и enrollments показаны ниже. Каков результат запроса?",
       "image": "assets/mock100/image10.png",
       "code": "SELECT c.title, COUNT(e.student_id) AS students\nFROM courses AS c\nLEFT JOIN enrollments AS e ON e.course_id = c.course_id\nGROUP BY c.title;",
       "options": [
@@ -518,6 +799,13 @@
         "3 rows; Physics has NULL",
         "4 rows; Physics appears twice"
       ],
+      "options_ru": [
+        "3 строки; у Physics значение 1",
+        "2 строки; Physics не показан",
+        "3 строки; у Physics значение 0",
+        "3 строки; у Physics значение NULL",
+        "4 строки; Physics появляется дважды"
+      ],
       "correct": 2,
       "explanation": "LEFT JOIN сохраняет все 3 курса из таблицы courses (включая Physics без записей в enrollments). COUNT(e.student_id) не считает NULL, поэтому для Physics возвращается 0 (итого 3 строки)."
     },
@@ -525,7 +813,15 @@
       "id": "mock-q037",
       "topic": "L06",
       "question": "Which of these digit strings cannot be an octal number?",
+      "question_ru": "Какая из этих записей цифр не может быть восьмеричным числом?",
       "options": [
+        "6185",
+        "1047",
+        "7770",
+        "640",
+        "6175"
+      ],
+      "options_ru": [
         "6185",
         "1047",
         "7770",
@@ -539,12 +835,20 @@
       "id": "mock-q038",
       "topic": "L06",
       "question": "In which number system does the value of a symbol NOT depend on its position?",
+      "question_ru": "В какой системе счисления значение символа НЕ зависит от его позиции?",
       "options": [
         "Decimal",
         "Roman numerals",
         "Binary",
         "Hexadecimal",
         "Octal"
+      ],
+      "options_ru": [
+        "Десятичная (Decimal)",
+        "Римские цифры (Roman numerals)",
+        "Двоичная (Binary)",
+        "Шестнадцатеричная (Hexadecimal)",
+        "Восьмеричная (Octal)"
       ],
       "correct": 1,
       "explanation": "Римская система счисления непозиционная: например, символ X всегда означает 10 независимо от позиции (меняется лишь знак в вычитательной записи вроде IX)."
@@ -553,7 +857,15 @@
       "id": "mock-q039",
       "topic": "L06",
       "question": "Convert the binary number 10111010₂ to decimal.",
+      "question_ru": "Переведите двоичное число 10111010₂ в десятичную систему.",
       "options": [
+        "93",
+        "186",
+        "170",
+        "184",
+        "202"
+      ],
+      "options_ru": [
         "93",
         "186",
         "170",
@@ -567,7 +879,15 @@
       "id": "mock-q040",
       "topic": "L06",
       "question": "Convert the decimal number 109 to binary.",
+      "question_ru": "Переведите десятичное число 109 в двоичную систему.",
       "options": [
+        "1011011",
+        "1101110",
+        "1111101",
+        "1001101",
+        "1101101"
+      ],
+      "options_ru": [
         "1011011",
         "1101110",
         "1111101",
@@ -581,7 +901,15 @@
       "id": "mock-q041",
       "topic": "L06",
       "question": "Convert the decimal number 750 to hexadecimal.",
+      "question_ru": "Переведите десятичное число 750 в шестнадцатеричную систему.",
       "options": [
+        "21414",
+        "2EF",
+        "2EE",
+        "EE2",
+        "2DE"
+      ],
+      "options_ru": [
         "21414",
         "2EF",
         "2EE",
@@ -595,7 +923,15 @@
       "id": "mock-q042",
       "topic": "L06",
       "question": "Convert the hexadecimal number 2C9₁₆ to decimal.",
+      "question_ru": "Переведите шестнадцатеричное число 2C9₁₆ в десятичную систему.",
       "options": [
+        "713",
+        "714",
+        "233",
+        "521",
+        "697"
+      ],
+      "options_ru": [
         "713",
         "714",
         "233",
@@ -609,12 +945,20 @@
       "id": "mock-q043",
       "topic": "L06",
       "question": "Which method converts a decimal number into any other base?",
+      "question_ru": "Какой метод переводит десятичное число в любую другую систему счисления?",
       "options": [
         "Subtract the base once and write the result",
         "Multiply every digit by its weight and add the results",
         "Divide repeatedly by the base and read the remainders from bottom to top",
         "Group the bits in threes from the left",
         "Divide by 10 and read the remainders from top to bottom"
+      ],
+      "options_ru": [
+        "Один раз вычесть основание и записать результат",
+        "Умножить каждую цифру на её вес и сложить результаты",
+        "Многократно делить на основание и читать остатки снизу вверх",
+        "Группировать биты по три слева",
+        "Делить на 10 и читать остатки сверху вниз"
       ],
       "correct": 2,
       "explanation": "Для перевода из десятичной системы в любую другую выполняется повторное деление с остатком на новое основание, после чего остатки записываются снизу вверх."
@@ -623,7 +967,15 @@
       "id": "mock-q044",
       "topic": "L06",
       "question": "Convert the binary number 1110110101₂ to hexadecimal.",
+      "question_ru": "Переведите двоичное число 1110110101₂ в шестнадцатеричную систему.",
       "options": [
+        "5B3",
+        "1665",
+        "3B5",
+        "ED1",
+        "3B4"
+      ],
+      "options_ru": [
         "5B3",
         "1665",
         "3B5",
@@ -637,7 +989,15 @@
       "id": "mock-q045",
       "topic": "L06",
       "question": "Convert the hexadecimal number A7₁₆ to octal.",
+      "question_ru": "Переведите шестнадцатеричное число A7₁₆ в восьмеричную систему.",
       "options": [
+        "257",
+        "247",
+        "1007",
+        "167",
+        "274"
+      ],
+      "options_ru": [
         "257",
         "247",
         "1007",
@@ -651,7 +1011,15 @@
       "id": "mock-q046",
       "topic": "L06",
       "question": "What is the largest unsigned number that can be written with 6 bits?",
+      "question_ru": "Какое наибольшее беззнаковое число можно записать с помощью 6 бит?",
       "options": [
+        "64",
+        "32",
+        "127",
+        "31",
+        "63"
+      ],
+      "options_ru": [
         "64",
         "32",
         "127",
@@ -665,7 +1033,15 @@
       "id": "mock-q047",
       "topic": "L06",
       "question": "Convert the octal number 605₈ to binary.",
+      "question_ru": "Переведите восьмеричное число 605₈ в двоичную систему.",
       "options": [
+        "101000110",
+        "110101",
+        "11000101",
+        "110000101",
+        "1100101"
+      ],
+      "options_ru": [
         "101000110",
         "110101",
         "11000101",
@@ -679,12 +1055,20 @@
       "id": "mock-q048",
       "topic": "L07",
       "question": "Why does Base64 turn every 3 bytes of input into 4 characters?",
+      "question_ru": "Почему Base64 превращает каждые 3 байта входных данных в 4 символа?",
       "options": [
         "Base64 encrypts the data, and the key adds one character",
         "24 bits = 3 × 8 = 4 × 6, and each Base64 character carries 6 bits",
         "Base64 always adds one \"=\" for every three bytes",
         "Each character carries 8 bits, and one byte is added as a checksum",
         "Every byte is written as two hexadecimal digits"
+      ],
+      "options_ru": [
+        "Base64 шифрует данные, и ключ добавляет один символ",
+        "24 бита = 3 × 8 = 4 × 6, и каждый символ Base64 несёт 6 бит",
+        "Base64 всегда добавляет один знак \"=\" на каждые три байта",
+        "Каждый символ несёт 8 бит, и один байт добавляется как контрольная сумма",
+        "Каждый байт записывается двумя шестнадцатеричными цифрами"
       ],
       "correct": 1,
       "explanation": "Base64 группирует входные данные по 3 байта = 24 бита, затем делит их на 4 группы по 6 бит (4 × 6 = 24); каждая группа кодируется одним символом из алфавита в 64 знака."
@@ -693,7 +1077,15 @@
       "id": "mock-q049",
       "topic": "L07",
       "question": "The numbers 11001000₂ and 01100100₂ are added in an 8-bit register. Which value remains in the register?",
+      "question_ru": "Числа 11001000₂ и 01100100₂ складываются в 8-битном регистре. Какое значение останется в регистре?",
       "options": [
+        "00000000₂",
+        "00101100₂",
+        "11111111₂",
+        "10010110₂",
+        "100101100₂"
+      ],
+      "options_ru": [
         "00000000₂",
         "00101100₂",
         "11111111₂",
@@ -707,7 +1099,15 @@
       "id": "mock-q050",
       "topic": "L07",
       "question": "Calculate 365₈ + 427₈ (the result is in octal).",
+      "question_ru": "Вычислите 365₈ + 427₈ (результат в восьмеричной системе).",
       "options": [
+        "1014₈",
+        "1004₈",
+        "1114₈",
+        "724₈",
+        "792₈"
+      ],
+      "options_ru": [
         "1014₈",
         "1004₈",
         "1114₈",
@@ -721,7 +1121,15 @@
       "id": "mock-q051",
       "topic": "L07",
       "question": "Calculate 4B8₁₆ + 2C9₁₆ (the result is in hexadecimal).",
+      "question_ru": "Вычислите 4B8₁₆ + 2C9₁₆ (результат в шестнадцатеричной системе).",
       "options": [
+        "681₁₆",
+        "771₁₆",
+        "781₁₆",
+        "7A1₁₆",
+        "791₁₆"
+      ],
+      "options_ru": [
         "681₁₆",
         "771₁₆",
         "781₁₆",
@@ -735,7 +1143,15 @@
       "id": "mock-q052",
       "topic": "L07",
       "question": "How many different characters can standard 7-bit ASCII encode?",
+      "question_ru": "Сколько различных символов может закодировать стандартный 7-битный ASCII?",
       "options": [
+        "65 536",
+        "128",
+        "64",
+        "256",
+        "127"
+      ],
+      "options_ru": [
         "65 536",
         "128",
         "64",
@@ -749,8 +1165,16 @@
       "id": "mock-q053",
       "topic": "L07",
       "question": "Use the ASCII table below. Which text is stored as the bytes 48 45 4C 50 (hexadecimal)?",
+      "question_ru": "Используйте таблицу ASCII ниже. Какой текст сохранён в виде байтов 48 45 4C 50 (в шестнадцатеричной системе)?",
       "image": "assets/mock100/image11.png",
       "options": [
+        "HELP",
+        "HELO",
+        "HFLP",
+        "GDKO",
+        "HEMP"
+      ],
+      "options_ru": [
         "HELP",
         "HELO",
         "HFLP",
@@ -764,7 +1188,15 @@
       "id": "mock-q054",
       "topic": "L07",
       "question": "The ASCII code of 'M' is 0x4D. Upper- and lower-case letters differ only in bit 5 (value 0x20). What is the code of 'm'?",
+      "question_ru": "ASCII-код символа 'M' равен 0x4D. Заглавные и строчные буквы различаются только битом 5 (значение 0x20). Каков код символа 'm'?",
       "options": [
+        "0x5D",
+        "0x4E",
+        "0x6D",
+        "0x8D",
+        "0x2D"
+      ],
+      "options_ru": [
         "0x5D",
         "0x4E",
         "0x6D",
@@ -778,12 +1210,20 @@
       "id": "mock-q055",
       "topic": "L07",
       "question": "A file is named photo.jpg, but its first bytes are 50 4B 03 04 (hexadecimal). What kind of file is it really?",
+      "question_ru": "Файл называется photo.jpg, но его первые байты — 50 4B 03 04 (в шестнадцатеричной системе). Что это за файл на самом деле?",
       "options": [
         "A PNG image (signature .PNG)",
         "A ZIP-format archive (also used by DOCX/XLSX/PPTX)",
         "A PDF document (signature %PDF)",
         "A Windows program (signature MZ)",
         "A Linux program (signature .ELF)"
+      ],
+      "options_ru": [
+        "Изображение PNG (сигнатура .PNG)",
+        "Архив формата ZIP (также используется в DOCX/XLSX/PPTX)",
+        "Документ PDF (сигнатура %PDF)",
+        "Программа Windows (сигнатура MZ)",
+        "Программа Linux (сигнатура .ELF)"
       ],
       "correct": 1,
       "explanation": "Магическое число (сигнатура) 50 4B 03 04 (\"PK..\") означает ZIP-архив (формат также используется внутри DOCX, XLSX, PPTX и JAR)."
@@ -792,7 +1232,15 @@
       "id": "mock-q056",
       "topic": "L07",
       "question": "Encode the text \"Cat\" in Base64. ASCII codes: C = 0x43 = 01000011, a = 0x61 = 01100001, t = 0x74 = 01110100. Base64 alphabet: A–Z = 0–25, a–z = 26–51, 0–9 = 52–61, + = 62, / = 63.",
+      "question_ru": "Закодируйте текст \"Cat\" в Base64. ASCII-коды: C = 0x43 = 01000011, a = 0x61 = 01100001, t = 0x74 = 01110100. Алфавит Base64: A–Z = 0–25, a–z = 26–51, 0–9 = 52–61, + = 62, / = 63.",
       "options": [
+        "Q2E0",
+        "R2F0",
+        "Q2F0",
+        "Q2F0==",
+        "Q3F0"
+      ],
+      "options_ru": [
         "Q2E0",
         "R2F0",
         "Q2F0",
@@ -806,12 +1254,20 @@
       "id": "mock-q057",
       "topic": "L07",
       "question": "Which statement is correct?",
+      "question_ru": "Какое утверждение верно?",
       "options": [
         "A SHA-256 hash can be reversed if you know the key",
         "Hashing needs a secret key to calculate the result",
         "Encryption output always has a fixed size of 256 bits",
         "Base64 is encoding: anyone can reverse it without a key",
         "Base64 is encryption: only the key holder can decode it"
+      ],
+      "options_ru": [
+        "Хеш SHA-256 можно обратить, если знать ключ",
+        "Для вычисления хеша нужен секретный ключ",
+        "Результат шифрования всегда имеет фиксированный размер 256 бит",
+        "Base64 — это кодирование: любой может декодировать его без ключа",
+        "Base64 — это шифрование: декодировать его может только владелец ключа"
       ],
       "correct": 3,
       "explanation": "Base64 — это кодирование (encoding), а не шифрование: декодировать его может любой без ключа. Хеши (например, SHA-256) необратимы и работают без секретного ключа."
@@ -820,12 +1276,20 @@
       "id": "mock-q058",
       "topic": "L08",
       "question": "Which device sends frames only to the correct port, using MAC addresses?",
+      "question_ru": "Какое устройство отправляет кадры только в нужный порт, используя MAC-адреса?",
       "options": [
         "Hub",
         "Switch",
         "Firewall",
         "Modem",
         "Router"
+      ],
+      "options_ru": [
+        "Концентратор (Hub)",
+        "Коммутатор (Switch)",
+        "Межсетевой экран (Firewall)",
+        "Модем (Modem)",
+        "Маршрутизатор (Router)"
       ],
       "correct": 1,
       "explanation": "Коммутатор (switch) работает на канальном уровне (L2) и пересылает кадры только в нужный порт по таблице MAC-адресов."
@@ -834,12 +1298,20 @@
       "id": "mock-q059",
       "topic": "L08",
       "question": "At which OSI layer does a router work, and which address does it use to choose the path?",
+      "question_ru": "На каком уровне OSI работает маршрутизатор и какой адрес он использует для выбора пути?",
       "options": [
         "Layer 3, MAC address",
         "Layer 2, MAC address",
         "Layer 4, port number",
         "Layer 1, electrical signal",
         "Layer 3, IP address"
+      ],
+      "options_ru": [
+        "Уровень 3, MAC-адрес",
+        "Уровень 2, MAC-адрес",
+        "Уровень 4, номер порта",
+        "Уровень 1, электрический сигнал",
+        "Уровень 3, IP-адрес"
       ],
       "correct": 4,
       "explanation": "Маршрутизатор (router) работает на сетевом уровне (Layer 3) и выбирает маршрут на основе IP-адресов назначения."
@@ -848,12 +1320,20 @@
       "id": "mock-q060",
       "topic": "L08",
       "question": "Which transmission medium carries the signal as light, gives the highest speeds over long distances and has no electrical noise?",
+      "question_ru": "Какая среда передачи передаёт сигнал в виде света, обеспечивает самую высокую скорость на больших расстояниях и не подвержена электрическим помехам?",
       "options": [
         "Coaxial cable",
         "Wireless (radio)",
         "Optical fiber",
         "Twisted pair",
         "RJ-45 plug"
+      ],
+      "options_ru": [
+        "Коаксиальный кабель (Coaxial cable)",
+        "Беспроводная связь (радио)",
+        "Оптоволокно (Optical fiber)",
+        "Витая пара (Twisted pair)",
+        "Разъём RJ-45"
       ],
       "correct": 2,
       "explanation": "Оптоволоконный кабель (optical fiber) передаёт данные световыми импульсами, невосприимчив к электромагнитным помехам и обеспечивает максимальную скорость и дальность."
@@ -862,7 +1342,15 @@
       "id": "mock-q061",
       "topic": "L08",
       "question": "A bank connects its branches in different cities over lines rented from a telecom provider. Which type of network is this?",
+      "question_ru": "Банк соединяет свои филиалы в разных городах по линиям, арендованным у телеком-провайдера. Какой это тип сети?",
       "options": [
+        "WAN",
+        "MAN",
+        "PAN",
+        "LAN",
+        "Star"
+      ],
+      "options_ru": [
         "WAN",
         "MAN",
         "PAN",
@@ -876,6 +1364,7 @@
       "id": "mock-q062",
       "topic": "L08",
       "question": "Which network topology is shown in the picture?",
+      "question_ru": "Какая сетевая топология показана на рисунке?",
       "image": "assets/mock100/image12.png",
       "options": [
         "Star",
@@ -884,6 +1373,13 @@
         "Bus",
         "Tree"
       ],
+      "options_ru": [
+        "Звезда (Star)",
+        "Полносвязная (Mesh)",
+        "Кольцо (Ring)",
+        "Шина (Bus)",
+        "Дерево (Tree)"
+      ],
       "correct": 1,
       "explanation": "На рисунке каждый из 5 маршрутизаторов соединён напрямую со всеми остальными — это полносвязная топология (Full Mesh, K₅)."
     },
@@ -891,12 +1387,20 @@
       "id": "mock-q063",
       "topic": "L08",
       "question": "In which topology does one break in the single shared cable bring the whole network down?",
+      "question_ru": "В какой топологии один обрыв единственного общего кабеля выводит из строя всю сеть?",
       "options": [
         "Tree",
         "Star",
         "Hybrid with a mesh core",
         "Mesh",
         "Bus"
+      ],
+      "options_ru": [
+        "Дерево (Tree)",
+        "Звезда (Star)",
+        "Гибридная с полносвязным ядром (mesh core)",
+        "Полносвязная (Mesh)",
+        "Шина (Bus)"
       ],
       "correct": 4,
       "explanation": "В шинной топологии (Bus) все узлы подключены к одному общему кабелю; обрыв этой магистрали выводит из строя всю сеть."
@@ -905,12 +1409,20 @@
       "id": "mock-q064",
       "topic": "L08",
       "question": "What is the data unit called at the Network layer (Layer 3)?",
+      "question_ru": "Как называется блок данных на сетевом уровне (Layer 3)?",
       "options": [
         "Message body",
         "Bits",
         "Frame",
         "Packet",
         "Segment"
+      ],
+      "options_ru": [
+        "Тело сообщения (Message body)",
+        "Биты (Bits)",
+        "Кадр (Frame)",
+        "Пакет (Packet)",
+        "Сегмент (Segment)"
       ],
       "correct": 3,
       "explanation": "На сетевом уровне (L3) блок данных (PDU) называется пакетом (Packet). На L2 — кадр (Frame), на L4 — сегмент (Segment), на L1 — биты."
@@ -919,12 +1431,20 @@
       "id": "mock-q065",
       "topic": "L08",
       "question": "Which OSI layer formats, encrypts and compresses data (examples: TLS, JPEG, UTF-8)?",
+      "question_ru": "Какой уровень OSI форматирует, шифрует и сжимает данные (примеры: TLS, JPEG, UTF-8)?",
       "options": [
         "Transport (layer 4)",
         "Presentation (layer 6)",
         "Data link (layer 2)",
         "Session (layer 5)",
         "Application (layer 7)"
+      ],
+      "options_ru": [
+        "Транспортный — Transport (уровень 4)",
+        "Представления — Presentation (уровень 6)",
+        "Канальный — Data link (уровень 2)",
+        "Сеансовый — Session (уровень 5)",
+        "Прикладной — Application (уровень 7)"
       ],
       "correct": 1,
       "explanation": "Уровень представления (Presentation, L6) отвечает за форматирование, кодирование, сжатие и шифрование данных (TLS, JPEG, UTF-8)."
@@ -933,12 +1453,20 @@
       "id": "mock-q066",
       "topic": "L08",
       "question": "Which OSI layers are combined into the single Application layer of the TCP/IP model?",
+      "question_ru": "Какие уровни OSI объединены в один прикладной уровень (Application) модели TCP/IP?",
       "options": [
         "Layers 4 to 7",
         "Layers 7, 6 and 5",
         "Layers 7 and 6 only",
         "Layer 7 only",
         "Layers 5 and 4"
+      ],
+      "options_ru": [
+        "Уровни с 4 по 7",
+        "Уровни 7, 6 и 5",
+        "Только уровни 7 и 6",
+        "Только уровень 7",
+        "Уровни 5 и 4"
       ],
       "correct": 1,
       "explanation": "В модели TCP/IP единый прикладной уровень (Application) объединяет три верхних уровня модели OSI: Application (7), Presentation (6) и Session (5)."
@@ -947,12 +1475,20 @@
       "id": "mock-q067",
       "topic": "L08",
       "question": "Find the network address and the broadcast address of the host 192.168.20.150/27.",
+      "question_ru": "Найдите адрес сети и широковещательный адрес (broadcast) для хоста 192.168.20.150/27.",
       "options": [
         "Network 192.168.20.150, broadcast 192.168.20.181",
         "Network 192.168.20.144, broadcast 192.168.20.159",
         "Network 192.168.20.128, broadcast 192.168.20.159",
         "Network 192.168.20.160, broadcast 192.168.20.191",
         "Network 192.168.20.128, broadcast 192.168.20.191"
+      ],
+      "options_ru": [
+        "Сеть 192.168.20.150, broadcast 192.168.20.181",
+        "Сеть 192.168.20.144, broadcast 192.168.20.159",
+        "Сеть 192.168.20.128, broadcast 192.168.20.159",
+        "Сеть 192.168.20.160, broadcast 192.168.20.191",
+        "Сеть 192.168.20.128, broadcast 192.168.20.191"
       ],
       "correct": 2,
       "explanation": "Маска /27 даёт блок размером 2³²⁻²⁷ = 32 адреса в последнем октете (0, 32, 64, 96, 128, 160…). Адрес 150 попадает в диапазон 128–159: сеть 192.168.20.128, broadcast 192.168.20.159."
@@ -961,7 +1497,15 @@
       "id": "mock-q068",
       "topic": "L08",
       "question": "How many usable host addresses does a /29 network have?",
+      "question_ru": "Сколько пригодных адресов хостов (usable hosts) есть в сети /29?",
       "options": [
+        "30",
+        "8",
+        "14",
+        "6",
+        "4"
+      ],
+      "options_ru": [
         "30",
         "8",
         "14",
@@ -975,7 +1519,15 @@
       "id": "mock-q069",
       "topic": "L08",
       "question": "A Windows user wants to see the IPv4 address, subnet mask and default gateway of his own computer. Which command should he run?",
+      "question_ru": "Пользователь Windows хочет увидеть IPv4-адрес, маску подсети и основной шлюз своего компьютера. Какую команду ему нужно запустить?",
       "options": [
+        "tracert",
+        "ping 8.8.8.8",
+        "ipconfig",
+        "netstat -an",
+        "nslookup"
+      ],
+      "options_ru": [
         "tracert",
         "ping 8.8.8.8",
         "ipconfig",
@@ -989,6 +1541,7 @@
       "id": "mock-q070",
       "topic": "L08",
       "question": "The command netstat -an | findstr ESTABLISHED prints the line below. What does it show?",
+      "question_ru": "Команда netstat -an | findstr ESTABLISHED выводит строку ниже. Что она показывает?",
       "code": "TCP    192.168.1.37:52814     142.250.74.110:443     ESTABLISHED",
       "options": [
         "This PC is a web server listening on port 52814",
@@ -997,6 +1550,13 @@
         "The remote server is connecting to port 443 of this PC",
         "An open TCP connection from port 52814 of this PC to the HTTPS port of a remote server"
       ],
+      "options_ru": [
+        "Этот ПК является веб-сервером, слушающим порт 52814",
+        "Подключение к 142.250.74.110 не удалось",
+        "Этот ПК использует DNS на порту 443",
+        "Удалённый сервер подключается к порту 443 этого ПК",
+        "Открытое TCP-соединение с порта 52814 этого ПК на порт HTTPS удалённого сервера"
+      ],
       "correct": 4,
       "explanation": "Левый адрес — локальный (192.168.1.37:52814, эфемерный клиентский порт), правый — удалённый (142.250.74.110:443, HTTPS), состояние ESTABLISHED — активное TCP-соединение."
     },
@@ -1004,12 +1564,20 @@
       "id": "mock-q071",
       "topic": "L09",
       "question": "An attacker changes the delivery address in a customer's online order without permission. Nothing is leaked, and the shop website keeps working. Which security property is broken?",
+      "question_ru": "Злоумышленник без разрешения меняет адрес доставки в онлайн-заказе клиента. Никакой утечки нет, и сайт магазина продолжает работать. Какое свойство безопасности нарушено?",
       "options": [
         "Non-repudiation",
         "Confidentiality",
         "Availability",
         "Redundancy",
         "Integrity"
+      ],
+      "options_ru": [
+        "Неотказуемость (Non-repudiation)",
+        "Конфиденциальность (Confidentiality)",
+        "Доступность (Availability)",
+        "Избыточность / резервирование (Redundancy)",
+        "Целостность (Integrity)"
       ],
       "correct": 4,
       "explanation": "Несанкционированное изменение данных (адреса доставки) при отсутствии утечки и сохранении работоспособности нарушает целостность (Integrity)."
@@ -1018,12 +1586,20 @@
       "id": "mock-q072",
       "topic": "L09",
       "question": "Which protection measures are mainly used to protect AVAILABILITY?",
+      "question_ru": "Какие меры защиты в основном используются для обеспечения ДОСТУПНОСТИ (AVAILABILITY)?",
       "options": [
         "Encryption and access control",
         "Backups, redundancy and anti-DDoS",
         "Audit logs and digital signatures",
         "MFA and encryption",
         "Hashes and digital signatures"
+      ],
+      "options_ru": [
+        "Шифрование и контроль доступа",
+        "Резервные копии, избыточность (redundancy) и защита от DDoS",
+        "Журналы аудита и цифровые подписи",
+        "MFA и шифрование",
+        "Хеши и цифровые подписи"
       ],
       "correct": 1,
       "explanation": "Доступность (Availability) обеспечивают резервные копии, отказоустойчивость/дублирование (redundancy) и защита от DDoS."
@@ -1032,12 +1608,20 @@
       "id": "mock-q073",
       "topic": "L09",
       "question": "Risk is calculated as Threat × Vulnerability × Impact. A server has a serious vulnerability and a high possible impact, but no threat can reach it (threat = 0). What is the risk?",
+      "question_ru": "Риск вычисляется как Threat × Vulnerability × Impact (Угроза × Уязвимость × Ущерб). У сервера серьёзная уязвимость и высокий возможный ущерб, но ни одна угроза не может до него добраться (threat = 0). Чему равен риск?",
       "options": [
         "Equal to the impact",
         "Zero, because one factor of the product is zero",
         "It cannot be found without knowing the attacker's name",
         "Maximal, because a vulnerability exists",
         "Equal to the vulnerability"
+      ],
+      "options_ru": [
+        "Равен ущербу",
+        "Нулю, потому что один из множителей произведения равен нулю",
+        "Его нельзя найти, не зная имени атакующего",
+        "Максимален, потому что уязвимость существует",
+        "Равен уязвимости"
       ],
       "correct": 1,
       "explanation": "Формула риска мультипликативна: Threat × Vulnerability × Impact. Если любой множитель равен 0 (угроза не может достичь сервера), итоговый риск равен 0."
@@ -1046,12 +1630,20 @@
       "id": "mock-q074",
       "topic": "L09",
       "question": "A company buys cyber insurance to cover the losses from a possible data breach. Which risk treatment is this?",
+      "question_ru": "Компания покупает киберстрахование, чтобы покрыть убытки от возможной утечки данных. Какой это способ обработки риска?",
       "options": [
         "Avoid",
         "Transfer",
         "Reduce",
         "Accept",
         "Detect"
+      ],
+      "options_ru": [
+        "Избежание (Avoid)",
+        "Передача (Transfer)",
+        "Снижение (Reduce)",
+        "Принятие (Accept)",
+        "Обнаружение (Detect)"
       ],
       "correct": 1,
       "explanation": "Киберстрахование перекладывает финансовые последствия инцидента на страховщика — это стратегия передачи риска (Transfer)."
@@ -1060,12 +1652,20 @@
       "id": "mock-q075",
       "topic": "L09",
       "question": "What is the name of an \"army\" of infected devices (for example cameras and home routers) controlled by one attacker?",
+      "question_ru": "Как называется «армия» заражённых устройств (например, камер и домашних роутеров), управляемых одним злоумышленником?",
       "options": [
         "Botnet",
         "Spyware",
         "Rootkit",
         "Virus",
         "Trojan"
+      ],
+      "options_ru": [
+        "Botnet (ботнет)",
+        "Spyware (шпионское ПО)",
+        "Rootkit (руткит)",
+        "Virus (вирус)",
+        "Trojan (троян)"
       ],
       "correct": 0,
       "explanation": "Ботнет (Botnet) — сеть заражённых устройств (ботов/зомби), централизованно управляемых злоумышленником (C2-сервером)."
@@ -1074,12 +1674,20 @@
       "id": "mock-q076",
       "topic": "L09",
       "question": "An attacker types ' OR '1'='1 into the password field of a login form and is logged in without knowing the password. Which attack is this?",
+      "question_ru": "Злоумышленник вводит ' OR '1'='1 в поле пароля формы входа и входит в систему, не зная пароля. Какая это атака?",
       "options": [
         "Brute force",
         "Phishing",
         "DDoS",
         "SQL injection",
         "DNS spoofing"
+      ],
+      "options_ru": [
+        "Brute force (полный перебор)",
+        "Phishing (фишинг)",
+        "DDoS",
+        "SQL injection (SQL-инъекция)",
+        "DNS spoofing (подмена DNS)"
       ],
       "correct": 3,
       "explanation": "Ввод ' OR '1'='1 изменяет логику SQL-запроса на стороне сервера — это классическая SQL-инъекция (SQL injection)."
@@ -1088,12 +1696,20 @@
       "id": "mock-q077",
       "topic": "L09",
       "question": "Which statement about ISO/IEC 27001 and ISO/IEC 27002 is correct?",
+      "question_ru": "Какое утверждение об ISO/IEC 27001 и ISO/IEC 27002 верно?",
       "options": [
         "27002 is the only standard a company can be certified against",
         "27002 contains requirements for an ISMS and is certifiable; 27001 gives guidance on the controls",
         "27001 is a law about payment card security",
         "Both are US frameworks with six functions",
         "27001 contains requirements for an ISMS and is certifiable; 27002 gives guidance on implementing the controls"
+      ],
+      "options_ru": [
+        "27002 — единственный стандарт, по которому компания может пройти сертификацию",
+        "27002 содержит требования к ISMS и подходит для сертификации; 27001 даёт рекомендации по мерам защиты",
+        "27001 — это закон о безопасности платёжных карт",
+        "Оба являются американскими фреймворками с шестью функциями",
+        "27001 содержит требования к ISMS и подходит для сертификации; 27002 даёт рекомендации по внедрению мер защиты"
       ],
       "correct": 4,
       "explanation": "ISO/IEC 27001 задаёт обязательные требования к системе менеджмента ИБ (ISMS) и подходит для сертификации; ISO/IEC 27002 — справочник рекомендаций по внедрению мер защиты."
@@ -1102,12 +1718,20 @@
       "id": "mock-q078",
       "topic": "L09",
       "question": "An analyst runs Wireshark on a laptop connected to a switch and sees only the laptop's own traffic and broadcasts. How can the company capture the traffic of all devices?",
+      "question_ru": "Аналитик запускает Wireshark на ноутбуке, подключённом к коммутатору, и видит только трафик самого ноутбука и широковещательные пакеты. Как компания может захватить трафик всех устройств?",
       "options": [
         "Increase the TTL of all packets",
         "Save the capture as a .pcap file",
         "Apply the display filter ip.addr == 0.0.0.0",
         "Use a SPAN (mirror) port on the switch or a network TAP",
         "Replace the switch with a router"
+      ],
+      "options_ru": [
+        "Увеличить TTL всех пакетов",
+        "Сохранить захват в файл .pcap",
+        "Применить фильтр отображения ip.addr == 0.0.0.0",
+        "Использовать порт SPAN (зеркалирование) на коммутаторе или сетевой TAP",
+        "Заменить коммутатор на маршрутизатор"
       ],
       "correct": 3,
       "explanation": "Коммутатор отправляет кадры только на порт назначения, поэтому анализатор видит лишь свой и широковещательный трафик. Чтобы перехватить весь трафик, нужен порт зеркалирования (SPAN) или сетевой ответвитель (TAP)."
@@ -1116,12 +1740,20 @@
       "id": "mock-q079",
       "topic": "L09",
       "question": "A client sends a SYN packet to port 22 of a server, and the server answers with RST. What does this mean?",
+      "question_ru": "Клиент отправляет пакет SYN на порт 22 сервера, и сервер отвечает RST. Что это значит?",
       "options": [
         "The server has finished sending data",
         "Port 22 is open",
         "The client must now send ACK to complete the handshake",
         "Port 22 is closed",
         "The connection is established"
+      ],
+      "options_ru": [
+        "Сервер закончил отправку данных",
+        "Порт 22 открыт",
+        "Клиент теперь должен отправить ACK для завершения рукопожатия",
+        "Порт 22 закрыт",
+        "Соединение установлено"
       ],
       "correct": 3,
       "explanation": "Флаг RST (Reset) в ответ на SYN означает, что целевой порт (22) закрыт и сервер отклоняет попытку подключения."
@@ -1130,12 +1762,20 @@
       "id": "mock-q080",
       "topic": "L09",
       "question": "In a three-way handshake the client sends SYN with seq=500, and the server answers SYN, ACK with seq=900. Which acknowledgement numbers are sent in the SYN-ACK and in the final ACK?",
+      "question_ru": "При трёхстороннем рукопожатии клиент отправляет SYN с seq=500, а сервер отвечает SYN, ACK с seq=900. Какие номера подтверждения (ack) отправляются в SYN-ACK и в финальном ACK?",
       "options": [
         "ack=901 in SYN-ACK, then ack=501 in ACK",
         "ack=501 in SYN-ACK, then ack=900 in ACK",
         "ack=900 in SYN-ACK, then ack=501 in ACK",
         "ack=501 in SYN-ACK, then ack=901 in ACK",
         "ack=500 in SYN-ACK, then ack=900 in ACK"
+      ],
+      "options_ru": [
+        "ack=901 в SYN-ACK, затем ack=501 в ACK",
+        "ack=501 в SYN-ACK, затем ack=900 в ACK",
+        "ack=900 в SYN-ACK, затем ack=501 в ACK",
+        "ack=501 в SYN-ACK, затем ack=901 в ACK",
+        "ack=500 в SYN-ACK, затем ack=900 в ACK"
       ],
       "correct": 3,
       "explanation": "Номер подтверждения ack равен полученному seq + 1 (SYN занимает 1 байт нумерации). Сервер подтверждает SYN клиента (500+1 = 501), а клиент подтверждает SYN сервера (900+1 = 901)."
@@ -1144,7 +1784,15 @@
       "id": "mock-q081",
       "topic": "L09",
       "question": "Which Wireshark display filter shows only the packets SENT BY the host 10.1.1.7?",
+      "question_ru": "Какой фильтр отображения Wireshark (display filter) показывает только пакеты, ОТПРАВЛЕННЫЕ хостом 10.1.1.7?",
       "options": [
+        "tcp.port == 10.1.1.7",
+        "ip.dst == 10.1.1.7",
+        "src host 10.1.1.7",
+        "ip.src == 10.1.1.7",
+        "ip.addr == 10.1.1.7"
+      ],
+      "options_ru": [
         "tcp.port == 10.1.1.7",
         "ip.dst == 10.1.1.7",
         "src host 10.1.1.7",
@@ -1158,12 +1806,20 @@
       "id": "mock-q082",
       "topic": "L09",
       "question": "What is the difference between \"tcp port 80\" and \"tcp.port == 80\" in Wireshark?",
+      "question_ru": "В чём разница между \"tcp port 80\" и \"tcp.port == 80\" в Wireshark?",
       "options": [
         "The first is a capture filter (before capture); the second is a display filter (after capture)",
         "The first deletes packets from the saved file; the second encrypts the saved file",
         "Both are capture filters, but the first records port 80 and the second all ports",
         "Both are display filters, but the first shows UDP traffic and the second TCP traffic",
         "The first is a display filter (after capture); the second is a capture filter (before capture)"
+      ],
+      "options_ru": [
+        "Первый — фильтр захвата (до захвата); второй — фильтр отображения (после захвата)",
+        "Первый удаляет пакеты из сохранённого файла; второй шифрует сохранённый файл",
+        "Оба — фильтры захвата, но первый записывает порт 80, а второй — все порты",
+        "Оба — фильтры отображения, но первый показывает UDP-трафик, а второй — TCP-трафик",
+        "Первый — фильтр отображения (после захвата); второй — фильтр захвата (до захвата)"
       ],
       "correct": 0,
       "explanation": "Синтаксис \"tcp port 80\" (BPF) — это фильтр захвата (capture filter), применяемый до сохранения пакетов. \"tcp.port == 80\" — фильтр отображения (display filter), применяемый после захвата."
@@ -1172,12 +1828,20 @@
       "id": "mock-q083",
       "topic": "L10",
       "question": "HTTP is called a stateless protocol. What does this mean?",
+      "question_ru": "HTTP называют протоколом без состояния (stateless). Что это значит?",
       "options": [
         "HTTP messages never contain headers",
         "The server keeps the whole history of every client automatically",
         "HTTP responses have no status codes",
         "Every HTTP connection is encrypted",
         "Each request is independent: the server does not remember the client between requests"
+      ],
+      "options_ru": [
+        "Сообщения HTTP никогда не содержат заголовков",
+        "Сервер автоматически хранит всю историю каждого клиента",
+        "Ответы HTTP не имеют кодов состояния",
+        "Каждое соединение HTTP зашифровано",
+        "Каждый запрос независим: сервер не запоминает клиента между запросами"
       ],
       "correct": 4,
       "explanation": "HTTP не сохраняет состояние (stateless): каждый запрос независим, сервер по умолчанию не помнит предыдущие запросы клиента (для сессий используются cookies или токены)."
@@ -1186,7 +1850,15 @@
       "id": "mock-q084",
       "topic": "L10",
       "question": "A student is logged in to the university portal and opens the teachers' admin panel, which students are not allowed to use. Which status code should the server return?",
+      "question_ru": "Студент вошёл на портал университета и открывает админ-панель преподавателей, куда студентам доступ запрещён. Какой код состояния должен вернуть сервер?",
       "options": [
+        "403 Forbidden",
+        "301 Moved Permanently",
+        "401 Unauthorized",
+        "500 Internal Server Error",
+        "404 Not Found"
+      ],
+      "options_ru": [
         "403 Forbidden",
         "301 Moved Permanently",
         "401 Unauthorized",
@@ -1200,8 +1872,16 @@
       "id": "mock-q085",
       "topic": "L10",
       "question": "The form below is submitted with the e-mail ali@mail.example and the password Qw12345678. Which request body is sent?",
+      "question_ru": "Форма ниже отправляется с e-mail ali@mail.example и паролем Qw12345678. Какое тело запроса будет отправлено?",
       "image": "assets/mock100/image13.png",
       "options": [
+        "ali%40mail.example&Qw12345678",
+        "user=ali%40mail.example&pass=Qw12345678",
+        "email=ali%40mail.example&password=Qw12345678",
+        "user: ali@mail.example; pass: Qw12345678",
+        "login=ali%40mail.example&pw=Qw12345678"
+      ],
+      "options_ru": [
         "ali%40mail.example&Qw12345678",
         "user=ali%40mail.example&pass=Qw12345678",
         "email=ali%40mail.example&password=Qw12345678",
@@ -1215,6 +1895,7 @@
       "id": "mock-q086",
       "topic": "L10",
       "question": "What colour is the text \"Welcome\" displayed in?",
+      "question_ru": "Каким цветом отображается текст \"Welcome\"?",
       "image": "assets/mock100/image14.png",
       "options": [
         "black",
@@ -1223,6 +1904,13 @@
         "orange and purple mixed",
         "orange"
       ],
+      "options_ru": [
+        "чёрный (black)",
+        "фиолетовый (purple)",
+        "зелёный (green)",
+        "смесь оранжевого и фиолетового (orange и purple)",
+        "оранжевый (orange)"
+      ],
       "correct": 1,
       "explanation": "В CSS действует специфичность селекторов: селектор по ID (#intro) сильнее класса (.lead) и тега (p), поэтому текст \"Welcome\" будет фиолетовым (purple)."
     },
@@ -1230,6 +1918,7 @@
       "id": "mock-q087",
       "topic": "L10",
       "question": "What do these two lines print?",
+      "question_ru": "Что выведут эти две строки?",
       "code": "console.log(\"7\" + 2);\nconsole.log(\"7\" - 2);",
       "options": [
         "72, then 72",
@@ -1238,6 +1927,13 @@
         "9, then 72",
         "NaN, then 5"
       ],
+      "options_ru": [
+        "72, затем 72",
+        "72, затем 5",
+        "9, затем 5",
+        "9, затем 72",
+        "NaN, затем 5"
+      ],
       "correct": 1,
       "explanation": "Оператор + со строкой выполняет конкатенацию: \"7\" + 2 → \"72\". Оператор - всегда приводит операнды к числам: \"7\" - 2 → 5."
     },
@@ -1245,6 +1941,7 @@
       "id": "mock-q088",
       "topic": "L10",
       "question": "What does this code print, and why?",
+      "question_ru": "Что выведет этот код и почему?",
       "code": "let score = 20;\nif (score = 50) {\n  console.log(\"Pass\");\n}",
       "options": [
         "An error — because = cannot be used inside if",
@@ -1253,6 +1950,13 @@
         "Pass — because = assigns 50 to score, and 50 counts as true",
         "Nothing — because 20 is not equal to 50"
       ],
+      "options_ru": [
+        "Ошибку — потому что = нельзя использовать внутри if",
+        "false — потому что условие ложно",
+        "Pass — потому что 20 нестрого сравнивается с 50",
+        "Pass — потому что = присваивает 50 переменной score, и 50 считается за true",
+        "Ничего — потому что 20 не равно 50"
+      ],
       "correct": 3,
       "explanation": "Вместо сравнения (===) использовано присваивание (=). Переменной score присваивается 50, а ненулевое число является truthy, поэтому условие истинно и выводится \"Pass\"."
     },
@@ -1260,12 +1964,20 @@
       "id": "mock-q089",
       "topic": "L10",
       "question": "A login form checks the e-mail with JavaScript before sending. Why must the server check the data again?",
+      "question_ru": "Форма входа проверяет e-mail с помощью JavaScript перед отправкой. Почему сервер обязан проверить данные снова?",
       "options": [
         "An attacker can switch JavaScript off or send the request directly to the server",
         "The browser deletes the data after the JavaScript check",
         "JavaScript cannot read the value of an input field",
         "JavaScript validation works only over HTTP, not HTTPS",
         "The server cannot receive data that was checked by JavaScript"
+      ],
+      "options_ru": [
+        "Злоумышленник может отключить JavaScript или отправить запрос напрямую на сервер",
+        "Браузер удаляет данные после проверки JavaScript",
+        "JavaScript не может прочитать значение поля ввода",
+        "Проверка JavaScript работает только по HTTP, а не по HTTPS",
+        "Сервер не может принять данные, проверенные JavaScript"
       ],
       "correct": 0,
       "explanation": "Клиентскую проверку на JavaScript легко обойти — отключить JS в браузере или отправить HTTP-запрос напрямую (через curl/Burp), поэтому сервер обязан повторно валидировать все входные данные."
@@ -1274,12 +1986,20 @@
       "id": "mock-q090",
       "topic": "L10",
       "question": "Why does TLS use asymmetric cryptography during the handshake and symmetric cryptography for the data?",
+      "question_ru": "Почему TLS использует асимметричную криптографию во время рукопожатия (handshake) и симметричную — для самих данных?",
       "options": [
         "Both are used so that the session key can be sent over the network in plain text",
         "Asymmetric crypto solves agreeing on a key with a stranger; symmetric crypto is fast for encrypting the data",
         "Asymmetric crypto is used only for HTTP/1.1 and symmetric only for HTTP/2",
         "Symmetric crypto is used only for certificates; asymmetric crypto is faster for data",
         "Asymmetric crypto compresses the data; symmetric crypto signs it"
+      ],
+      "options_ru": [
+        "Обе используются, чтобы сеансовый ключ можно было передать по сети открытым текстом",
+        "Асимметричная криптография решает задачу согласования ключа с незнакомцем; симметричная быстро шифрует данные",
+        "Асимметричная используется только для HTTP/1.1, а симметричная — только для HTTP/2",
+        "Симметричная используется только для сертификатов; асимметричная быстрее для данных",
+        "Асимметричная сжимает данные; симметричная подписывает их"
       ],
       "correct": 1,
       "explanation": "Асимметричная криптография решает задачу безопасного обмена ключом без предварительной договорённости, а симметричная работает на порядки быстрее и используется для шифрования всего потока данных."
@@ -1288,12 +2008,20 @@
       "id": "mock-q091",
       "topic": "L10",
       "question": "What does the padlock icon in the browser address bar guarantee?",
+      "question_ru": "Что гарантирует значок замка в адресной строке браузера?",
       "options": [
         "The server stores all user passwords as hashes, as required for a certificate",
         "The page was scanned by antivirus software before it was sent to the browser",
         "The website has no vulnerabilities, because the certificate was signed by a CA",
         "The connection is encrypted and leads to this domain; the site may still be dishonest",
         "The site is honest and cannot be a phishing site, because a CA checked its content"
+      ],
+      "options_ru": [
+        "Сервер хранит все пароли пользователей в виде хешей, как требует сертификат",
+        "Страница была проверена антивирусом перед отправкой в браузер",
+        "У веб-сайта нет уязвимостей, потому что сертификат подписан CA",
+        "Соединение зашифровано и ведёт к этому домену; сайт всё равно может быть нечестным",
+        "Сайт честный и не может быть фишинговым, потому что CA проверил его содержимое"
       ],
       "correct": 3,
       "explanation": "Значок замка (HTTPS) подтверждает только, что соединение зашифровано и сертификат выдан для этого домена. Фишинговый сайт тоже может иметь бесплатный валидный TLS-сертификат."
@@ -1302,7 +2030,15 @@
       "id": "mock-q092",
       "topic": "L10",
       "question": "Which cookie attribute prevents JavaScript from reading the session cookie, so an XSS attack cannot steal it?",
+      "question_ru": "Какой атрибут cookie не даёт JavaScript читать сеансовую cookie, чтобы XSS-атака не смогла её украсть?",
       "options": [
+        "Secure",
+        "Max-Age",
+        "HttpOnly",
+        "Domain",
+        "SameSite"
+      ],
+      "options_ru": [
         "Secure",
         "Max-Age",
         "HttpOnly",
@@ -1316,6 +2052,7 @@
       "id": "mock-q093",
       "topic": "L10",
       "question": "Student 42 is logged in and requests /grades/43 from the vulnerable Flask code below. What happens?",
+      "question_ru": "Студент 42 вошёл в систему и запрашивает /grades/43 у уязвимого Flask-кода ниже. Что произойдёт?",
       "image": "assets/mock100/image15.png",
       "options": [
         "The server logs the student out and returns the login page with 302",
@@ -1324,6 +2061,13 @@
         "The server answers 404 Not Found, because the route accepts only own IDs",
         "The server answers 403 Forbidden, because 43 is not the student's own ID"
       ],
+      "options_ru": [
+        "Сервер разлогинит студента и вернёт страницу входа с кодом 302",
+        "Сервер ответит 401 Unauthorized и попросит студента войти снова",
+        "Сервер ответит 200 OK и вернёт оценки студента 43",
+        "Сервер ответит 404 Not Found, потому что маршрут принимает только собственные ID",
+        "Сервер ответит 403 Forbidden, потому что 43 не является собственным ID студента"
+      ],
       "correct": 2,
       "explanation": "Декоратор @login_required проверяет только факт входа (аутентификацию), но функция grades(sid) не проверяет, что sid принадлежит текущему пользователю. Это уязвимость IDOR — сервер вернёт 200 OK с оценками студента 43."
     },
@@ -1331,12 +2075,20 @@
       "id": "mock-q094",
       "topic": "L10",
       "question": "A company leaves debug mode switched on in its production web server. Which OWASP Top 10 (2025) category is this?",
+      "question_ru": "Компания оставляет режим отладки (debug mode) включённым на продакшн-веб-сервере. Какая это категория OWASP Top 10 (2025)?",
       "options": [
         "A02 Security Misconfiguration",
         "A05 Injection",
         "A04 Cryptographic Failures",
         "A01 Broken Access Control",
         "A09 Security Logging and Alerting Failures"
+      ],
+      "options_ru": [
+        "A02 Security Misconfiguration (ошибки конфигурации безопасности)",
+        "A05 Injection (инъекции)",
+        "A04 Cryptographic Failures (криптографические сбои)",
+        "A01 Broken Access Control (нарушение контроля доступа)",
+        "A09 Security Logging and Alerting Failures (сбои логирования и оповещений)"
       ],
       "correct": 0,
       "explanation": "Включённый режим отладки (debug mode) на продакшн-сервере — это неверная конфигурация безопасности: A02 Security Misconfiguration (OWASP Top 10: 2025)."
@@ -1345,12 +2097,20 @@
       "id": "mock-q095",
       "topic": "L10",
       "question": "An online shop builds its website with an outdated npm package that has a known security flaw. Which OWASP Top 10 (2025) category is this?",
+      "question_ru": "Интернет-магазин собирает свой сайт с устаревшим npm-пакетом, у которого есть известная уязвимость. Какая это категория OWASP Top 10 (2025)?",
       "options": [
         "A03 Software Supply Chain Failures",
         "A07 Authentication Failures",
         "A09 Security Logging and Alerting Failures",
         "A02 Security Misconfiguration",
         "A05 Injection"
+      ],
+      "options_ru": [
+        "A03 Software Supply Chain Failures (сбои цепочки поставок ПО)",
+        "A07 Authentication Failures (сбои аутентификации)",
+        "A09 Security Logging and Alerting Failures (сбои логирования и оповещений)",
+        "A02 Security Misconfiguration (ошибки конфигурации безопасности)",
+        "A05 Injection (инъекции)"
       ],
       "correct": 0,
       "explanation": "Уязвимая устаревшая внешняя зависимость (npm-пакет) относится к новой категории OWASP Top 10 (2025): A03 Software Supply Chain Failures."
@@ -1359,12 +2119,20 @@
       "id": "mock-q096",
       "topic": "L10",
       "question": "The login page of a website sends the e-mail and the password over plain HTTP, without TLS. Which OWASP Top 10 (2025) category is this?",
+      "question_ru": "Страница входа на сайте отправляет e-mail и пароль по незашифрованному HTTP без TLS. Какая это категория OWASP Top 10 (2025)?",
       "options": [
         "A04 Cryptographic Failures",
         "A10 Mishandling of Exceptional Conditions",
         "A07 Authentication Failures",
         "A02 Security Misconfiguration",
         "A05 Injection"
+      ],
+      "options_ru": [
+        "A04 Cryptographic Failures (криптографические сбои)",
+        "A10 Mishandling of Exceptional Conditions (неправильная обработка исключительных ситуаций)",
+        "A07 Authentication Failures (сбои аутентификации)",
+        "A02 Security Misconfiguration (ошибки конфигурации безопасности)",
+        "A05 Injection (инъекции)"
       ],
       "correct": 0,
       "explanation": "Передача паролей открытым текстом по HTTP без TLS — это сбой защиты криптографических/передаваемых данных: A04 Cryptographic Failures (OWASP Top 10: 2025)."
@@ -1373,12 +2141,20 @@
       "id": "mock-q097",
       "topic": "L10",
       "question": "A program downloads and installs its updates from the Internet without checking their digital signature. Which OWASP Top 10 (2025) category is this?",
+      "question_ru": "Программа скачивает и устанавливает обновления из Интернета без проверки их цифровой подписи. Какая это категория OWASP Top 10 (2025)?",
       "options": [
         "A08 Software or Data Integrity Failures",
         "A01 Broken Access Control",
         "A04 Cryptographic Failures",
         "A09 Security Logging and Alerting Failures",
         "A06 Insecure Design"
+      ],
+      "options_ru": [
+        "A08 Software or Data Integrity Failures (нарушение целостности ПО или данных)",
+        "A01 Broken Access Control (нарушение контроля доступа)",
+        "A04 Cryptographic Failures (криптографические сбои)",
+        "A09 Security Logging and Alerting Failures (сбои логирования и оповещений)",
+        "A06 Insecure Design (небезопасный дизайн)"
       ],
       "correct": 0,
       "explanation": "Установка обновлений без проверки цифровой подписи нарушает контроль целостности ПО и данных: A08 Software or Data Integrity Failures (OWASP Top 10: 2025)."
@@ -1387,12 +2163,20 @@
       "id": "mock-q098",
       "topic": "L10",
       "question": "When the authorization service returns an unexpected error, a web application lets the user in anyway (\"fails open\"). Which OWASP Top 10 (2025) category is this?",
+      "question_ru": "Когда сервис авторизации возвращает неожиданную ошибку, веб-приложение всё равно пускает пользователя («fails open»). Какая это категория OWASP Top 10 (2025)?",
       "options": [
         "A02 Security Misconfiguration",
         "A05 Injection",
         "A10 Mishandling of Exceptional Conditions",
         "A04 Cryptographic Failures",
         "A09 Security Logging and Alerting Failures"
+      ],
+      "options_ru": [
+        "A02 Security Misconfiguration (ошибки конфигурации безопасности)",
+        "A05 Injection (инъекции)",
+        "A10 Mishandling of Exceptional Conditions (неправильная обработка исключительных ситуаций)",
+        "A04 Cryptographic Failures (криптографические сбои)",
+        "A09 Security Logging and Alerting Failures (сбои логирования и оповещений)"
       ],
       "correct": 2,
       "explanation": "Когда при сбое сервиса авторизации приложение пускает пользователя внутрь («fail open»), это ошибка обработки исключительных ситуаций — новая категория A10 Mishandling of Exceptional Conditions (OWASP Top 10: 2025)."
@@ -1401,7 +2185,15 @@
       "id": "mock-q099",
       "topic": "L10",
       "question": "A user reads e-mail on a phone and on a laptop and wants a message read on the phone to appear as read on the laptop. Which protocol should the mail apps use?",
+      "question_ru": "Пользователь читает почту на телефоне и на ноутбуке и хочет, чтобы письмо, прочитанное на телефоне, отображалось как прочитанное на ноутбуке. Какой протокол должны использовать почтовые приложения?",
       "options": [
+        "SMTP",
+        "IMAP",
+        "HTTP",
+        "POP3",
+        "DNS"
+      ],
+      "options_ru": [
         "SMTP",
         "IMAP",
         "HTTP",
@@ -1415,7 +2207,15 @@
       "id": "mock-q100",
       "topic": "L10",
       "question": "Which DNS record tells receiving mail servers what to do (none, quarantine or reject) when SPF or DKIM checks fail, and where to send reports?",
+      "question_ru": "Какая DNS-запись указывает принимающим почтовым серверам, что делать (none, quarantine или reject), если проверки SPF или DKIM не пройдены, и куда отправлять отчёты?",
       "options": [
+        "SPF",
+        "S/MIME",
+        "DMARC",
+        "MX",
+        "DKIM"
+      ],
+      "options_ru": [
         "SPF",
         "S/MIME",
         "DMARC",

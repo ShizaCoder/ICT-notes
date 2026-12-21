@@ -10,14 +10,17 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#" id="brand-link">💻 ICT Quiz <span>Information &amp; Communication Technologies</span></a>
-    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Переключить тему">☀️</button>
+    <div class="topbar-actions">
+      <button id="lang-toggle" class="icon-btn lang-btn" type="button" aria-label="Перевести вопросы на русский" aria-pressed="false">🌐 RU</button>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Переключить тему">☀️</button>
+    </div>
   </header>
 
   <main id="app" class="container" aria-live="polite">
     <p class="muted">Загрузка…</p>
   </main>
 
-  <footer class="footer">Тренажёр для подготовки к экзамену по ИКТ · <a href="https://github.com/ShizaCoder/ICT-notes" target="_blank" rel="noopener">Конспекты курса</a></footer>
+  <footer class="footer">Тренажёр для подготовки к экзамену по ИКТ · <a href="https://github.com/ShizaCoder/ICT-notes" target="_blank" rel="noopener">Конспекты курса</a> · <a href="https://github.com/ShizaCoder/ICT-notes/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0</a></footer>
 
   <script src="app.js"></script>
 </body>

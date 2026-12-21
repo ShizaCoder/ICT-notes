@@ -1,15 +1,19 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
 (function () {
   'use strict';
 
   var EXAM_SIZE = 30;
   var LS_BEST = 'ictquiz:best:v1';
   var LS_THEME = 'ictquiz:theme';
+  var LS_LANG = 'ictquiz:lang';
   var LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
   var app = document.getElementById('app');
   var manifest = null;
   var quizzesData = {}; // id -> data
   var session = null;
+  var lang = 'en';
+  var activeView = null;
 
   /* ---------- утилиты ---------- */
 
@@ -91,6 +95,68 @@
     });
   }
 
+  /* ---------- мгновенный перевод EN ↔ RU ---------- */
+
+  function qText(q) {
+    return lang === 'ru' ? q.questionRu : q.question;
+  }
+
+  function optText(o) {
+    return lang === 'ru' ? o.textRu : o.text;
+  }
+
+  function inlineLangLabel() {
+    return lang === 'ru' ? '🌐 Показать оригинал (EN)' : '🌐 Перевести на русский';
+  }
+
+  function applyLang() {
+    var isRu = lang === 'ru';
+    var topBtn = document.getElementById('lang-toggle');
+    if (topBtn) {
+      topBtn.textContent = isRu ? '🌐 EN' : '🌐 RU';
+      topBtn.setAttribute('aria-pressed', isRu ? 'true' : 'false');
+      topBtn.setAttribute('aria-label', isRu ? 'Показать оригинал вопросов на английском' : 'Перевести вопросы на русский');
+      topBtn.setAttribute('title', isRu ? 'Переключить на оригинал (EN)' : 'Перевести на русский (RU)');
+      topBtn.classList.toggle('active', isRu);
+    }
+
+    if (!activeView) return;
+
+    if (activeView.inlineLangBtn) {
+      activeView.inlineLangBtn.textContent = inlineLangLabel();
+      activeView.inlineLangBtn.setAttribute('aria-pressed', isRu ? 'true' : 'false');
+      activeView.inlineLangBtn.classList.toggle('active', isRu);
+    }
+
+    if (activeView.type === 'question') {
+      activeView.questionEl.textContent = qText(activeView.q);
+      activeView.q.options.forEach(function (o, idx) {
+        activeView.optionTextEls[idx].textContent = optText(o);
+      });
+    } else if (activeView.type === 'results') {
+      activeView.items.forEach(function (item) {
+        item.qEl.textContent = qText(item.q);
+        item.youEl.textContent = '✖ Ваш ответ: ' + optText(item.chosenOpt);
+        item.rightEl.textContent = '✔ Правильный ответ: ' + optText(item.rightOpt);
+      });
+    }
+  }
+
+  function toggleLang() {
+    lang = lang === 'ru' ? 'en' : 'ru';
+    try { localStorage.setItem(LS_LANG, lang); } catch (e) { /* ignore */ }
+    applyLang();
+  }
+
+  function initLang() {
+    var saved = null;
+    try { saved = localStorage.getItem(LS_LANG); } catch (e) { /* ignore */ }
+    lang = saved === 'ru' ? 'ru' : 'en';
+    applyLang();
+    var topBtn = document.getElementById('lang-toggle');
+    if (topBtn) topBtn.addEventListener('click', toggleLang);
+  }
+
   /* ---------- загрузка данных ---------- */
 
   function fetchJson(path) {
@@ -137,6 +203,7 @@
 
   function renderHome() {
     session = null;
+    activeView = null;
     clear();
     var best = loadBest();
     var pool = allQuestions();
@@ -220,11 +287,19 @@
   /* ---------- подготовка сессии ---------- */
 
   function prepare(q) {
-    var opts = q.options.map(function (text, i) { return { text: text, correct: i === q.correct }; });
+    var optsRu = Array.isArray(q.options_ru) ? q.options_ru : [];
+    var opts = q.options.map(function (text, i) {
+      return {
+        text: text,
+        textRu: optsRu[i] || text,
+        correct: i === q.correct
+      };
+    });
     return {
       id: q.id,
       topic: q.topic || '',
       question: q.question,
+      questionRu: q.question_ru || q.question,
       image: q.image || '',
       code: q.code || '',
       options: shuffle(opts),
@@ -314,22 +389,46 @@
       el('span', { text: '✔ ' + s.correct })
     ]));
     app.appendChild(el('div', { class: 'progress', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(s.index) }, [bar]));
-    app.appendChild(el('p', { class: 'muted', text: s.title }));
-    app.appendChild(el('h1', { class: 'question', text: q.question }));
+
+    var translateBtn = el('button', {
+      class: 'translate-btn' + (lang === 'ru' ? ' active' : ''),
+      type: 'button',
+      'aria-pressed': lang === 'ru' ? 'true' : 'false',
+      text: inlineLangLabel(),
+      onclick: toggleLang
+    });
+    app.appendChild(el('div', { class: 'question-meta-row' }, [
+      el('p', { class: 'muted', text: s.title }),
+      translateBtn
+    ]));
+
+    var questionEl = el('h1', { class: 'question', text: qText(q) });
+    app.appendChild(questionEl);
     renderMedia(q).forEach(function (n) { app.appendChild(n); });
 
     var optsBox = el('div', { class: 'options' });
+    var optionTextEls = [];
     var buttons = q.options.map(function (o, i) {
+      var textEl = el('span', { class: 'text', text: optText(o) });
+      optionTextEls.push(textEl);
       return el('button', {
         class: 'option', type: 'button',
         onclick: function () { choose(i, buttons); }
       }, [
         el('span', { class: 'letter', text: LETTERS[i] || String(i + 1) }),
-        el('span', { class: 'text', text: o.text })
+        textEl
       ]);
     });
     buttons.forEach(function (b) { optsBox.appendChild(b); });
     app.appendChild(optsBox);
+
+    activeView = {
+      type: 'question',
+      q: q,
+      questionEl: questionEl,
+      optionTextEls: optionTextEls,
+      inlineLangBtn: translateBtn
+    };
   }
 
   function choose(i, buttons) {
@@ -413,18 +512,47 @@
     app.appendChild(actions);
 
     if (wrong.length) {
-      app.appendChild(el('h2', { text: 'Разбор ошибок' }));
+      var reviewTranslateBtn = el('button', {
+        class: 'translate-btn' + (lang === 'ru' ? ' active' : ''),
+        type: 'button',
+        'aria-pressed': lang === 'ru' ? 'true' : 'false',
+        text: inlineLangLabel(),
+        onclick: toggleLang
+      });
+      app.appendChild(el('div', { class: 'review-head' }, [
+        el('h2', { text: 'Разбор ошибок' }),
+        reviewTranslateBtn
+      ]));
+      var reviewItems = [];
       wrong.forEach(function (a) {
         var q = a.q;
-        var right = q.options.filter(function (o) { return o.correct; })[0];
-        var cardChildren = [el('p', { class: 'q', text: q.question })];
+        var chosenOpt = q.options[a.chosen];
+        var rightOpt = q.options.filter(function (o) { return o.correct; })[0];
+        var qEl = el('p', { class: 'q', text: qText(q) });
+        var youEl = el('p', { class: 'ans you', text: '✖ Ваш ответ: ' + optText(chosenOpt) });
+        var rightEl = el('p', { class: 'ans right', text: '✔ Правильный ответ: ' + optText(rightOpt) });
+        var cardChildren = [qEl];
         renderMedia(q).forEach(function (n) { cardChildren.push(n); });
-        cardChildren.push(el('p', { class: 'ans you', text: '✖ Ваш ответ: ' + q.options[a.chosen].text }));
-        cardChildren.push(el('p', { class: 'ans right', text: '✔ Правильный ответ: ' + right.text }));
+        cardChildren.push(youEl);
+        cardChildren.push(rightEl);
         if (q.explanation) cardChildren.push(el('p', { class: 'why', text: q.explanation }));
         app.appendChild(el('div', { class: 'card review-item' }, cardChildren));
+        reviewItems.push({
+          q: q,
+          chosenOpt: chosenOpt,
+          rightOpt: rightOpt,
+          qEl: qEl,
+          youEl: youEl,
+          rightEl: rightEl
+        });
       });
+      activeView = {
+        type: 'results',
+        items: reviewItems,
+        inlineLangBtn: reviewTranslateBtn
+      };
     } else {
+      activeView = null;
       app.appendChild(el('p', { text: '🎉 Все ответы верные — ошибок для разбора нет.' }));
     }
   }
@@ -432,6 +560,7 @@
   /* ---------- старт ---------- */
 
   function showError(err) {
+    activeView = null;
     clear();
     var onFile = location.protocol === 'file:';
     app.appendChild(el('h1', { text: 'Не удалось загрузить данные' }));
@@ -449,5 +578,6 @@
   });
 
   initTheme();
+  initLang();
   loadAll().then(renderHome).catch(showError);
 })();

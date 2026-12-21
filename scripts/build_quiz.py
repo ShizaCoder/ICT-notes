@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
 """
 Build static quiz JSON files and extract embedded images from the two ICT mock exam .docx files.
 
@@ -18,9 +19,15 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import sys
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from translations_ru import MOCK_RU, PREP_RU
+
+CYRILLIC_RE = re.compile(r"[А-Яа-яЁё]")
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 QUIZ_DIR = ROOT_DIR / "quiz"
@@ -325,23 +332,33 @@ def extract_media_and_parse(docx_path: Path, asset_subdir: str, skip_first: bool
     return items
 
 
-def attach_meta(items: list[dict], meta: dict[int, tuple[str, int, str]], id_prefix: str) -> list[dict]:
+def attach_meta(
+    items: list[dict],
+    meta: dict[int, tuple[str, int, str]],
+    ru_map: dict[int, tuple[str, list[str]]],
+    id_prefix: str,
+) -> list[dict]:
     assert len(items) == len(meta), f"Meta count mismatch: {len(items)} items vs {len(meta)} meta entries"
+    assert len(items) == len(ru_map), f"RU translation count mismatch: {len(items)} items vs {len(ru_map)} entries"
     out: list[dict] = []
     for idx, raw in enumerate(items, start=1):
         topic, correct, explanation = meta[idx]
+        q_ru, opts_ru = ru_map[idx]
         assert 0 <= correct < len(raw["options"]), f"{id_prefix}{idx}: invalid correct={correct}"
         assert explanation.strip(), f"{id_prefix}{idx}: empty explanation"
+        assert len(opts_ru) == len(raw["options"]), f"{id_prefix}{idx}: options_ru length mismatch"
         q_obj: dict = {
             "id": f"{id_prefix}{idx:0{2 if len(items) < 100 else 3}d}",
             "topic": topic,
             "question": raw["question"],
+            "question_ru": q_ru,
         }
         if "image" in raw:
             q_obj["image"] = raw["image"]
         if "code" in raw:
             q_obj["code"] = raw["code"]
         q_obj["options"] = raw["options"]
+        q_obj["options_ru"] = opts_ru
         q_obj["correct"] = correct
         q_obj["explanation"] = explanation
         out.append(q_obj)
@@ -359,8 +376,14 @@ def validate_output(quiz_json_path: Path, expected_count: int, expected_imgs: in
         seen_ids.add(q["id"])
         assert q["topic"] in {f"L{n:02d}" for n in range(3, 11)}, f"Bad topic: {q['topic']}"
         assert isinstance(q["question"], str) and q["question"].strip()
+        assert isinstance(q["question_ru"], str) and q["question_ru"].strip(), f"{q['id']}: empty question_ru"
+        assert CYRILLIC_RE.search(q["question_ru"]), f"{q['id']}: question_ru has no Cyrillic characters"
         assert isinstance(q["options"], list) and len(q["options"]) == 5
         assert all(isinstance(o, str) and o.strip() for o in q["options"])
+        assert isinstance(q["options_ru"], list) and len(q["options_ru"]) == len(q["options"]) == 5, (
+            f"{q['id']}: bad options_ru length"
+        )
+        assert all(isinstance(o, str) and o.strip() for o in q["options_ru"]), f"{q['id']}: empty option_ru"
         assert isinstance(q["correct"], int) and 0 <= q["correct"] <= 4
         assert isinstance(q["explanation"], str) and q["explanation"].strip()
         if "code" in q:
@@ -384,7 +407,7 @@ def main() -> int:
         expected_q=50,
         expected_imgs=3,
     )
-    prep_questions = attach_meta(prep_items, PREP_META, "prep-q")
+    prep_questions = attach_meta(prep_items, PREP_META, PREP_RU, "prep-q")
     prep_out = DATA_DIR / "mock-prep.json"
     prep_out.write_text(
         json.dumps(
@@ -408,7 +431,7 @@ def main() -> int:
         expected_q=100,
         expected_imgs=15,
     )
-    mock_questions = attach_meta(mock_items, MOCK_META, "mock-q")
+    mock_questions = attach_meta(mock_items, MOCK_META, MOCK_RU, "mock-q")
     mock_out = DATA_DIR / "mock-exam.json"
     mock_out.write_text(
         json.dumps(
