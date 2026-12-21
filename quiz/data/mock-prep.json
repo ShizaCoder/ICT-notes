@@ -1,0 +1,713 @@
+{
+  "id": "prep50",
+  "title": "Mock ICT Exam Preparation Questions",
+  "source": "Mock_ICT_exam_preparation_questions.docx",
+  "questions": [
+    {
+      "id": "prep-q01",
+      "topic": "L03",
+      "question": "Which macOS Terminal command lists the contents of the current folder including hidden files?",
+      "options": [
+        "ls -lh",
+        "cat -a",
+        "ls -a",
+        "pwd",
+        "dir /a"
+      ],
+      "correct": 2,
+      "explanation": "В macOS/Linux команда ls -a показывает содержимое каталога вместе со скрытыми файлами и папками (имена которых начинаются с точки)."
+    },
+    {
+      "id": "prep-q02",
+      "topic": "L03",
+      "question": "Which of these is an absolute path in Windows?",
+      "options": [
+        "student\\Documents\\notes.txt",
+        ".\\student\\Documents\\notes.txt",
+        "Users\\student\\Documents\\notes.txt",
+        "C:\\Users\\student\\Documents\\notes.txt",
+        "..\\student\\Documents\\notes.txt"
+      ],
+      "correct": 3,
+      "explanation": "Абсолютный путь в Windows начинается с буквы диска и обратной косой черты, например C:\\Users\\student\\Documents\\notes.txt. Остальные варианты — относительные пути."
+    },
+    {
+      "id": "prep-q03",
+      "topic": "L03",
+      "question": "What does the Windows command copy *.txt backup\\ do?",
+      "options": [
+        "Deletes all .txt files from backup",
+        "Creates a new empty file named backup.txt",
+        "Copies only the first .txt file into backup",
+        "Moves all .txt files into backup; no originals stay",
+        "Copies all .txt files of the current folder into backup; the originals stay"
+      ],
+      "correct": 4,
+      "explanation": "Команда copy копирует все файлы, совпадающие с маской *.txt, в каталог backup\\, при этом оригинальные файлы остаются в текущей папке."
+    },
+    {
+      "id": "prep-q04",
+      "topic": "L03",
+      "question": "Which Windows cmd command shows a long text file page by page, without flooding the screen?",
+      "options": [
+        "type",
+        "dir",
+        "echo",
+        "findstr",
+        "more"
+      ],
+      "correct": 4,
+      "explanation": "В Windows cmd команда more выводит длинный текстовый файл постранично, чтобы текст не пролистывался сразу за пределы экрана."
+    },
+    {
+      "id": "prep-q05",
+      "topic": "L03",
+      "question": "Which macOS command shows the total size of the folder ict_lab in a human-readable form?",
+      "options": [
+        "ls -lh ict_lab",
+        "chmod 600 ict_lab",
+        "du -sh ict_lab",
+        "history ict_lab",
+        "cat ict_lab"
+      ],
+      "correct": 2,
+      "explanation": "В macOS/Linux команда du -sh выводит суммарный размер каталога (-s, summary) в удобном для чтения формате (-h, human-readable: KB/MB/GB)."
+    },
+    {
+      "id": "prep-q06",
+      "topic": "L03",
+      "question": "What does the Windows command attrib +r +h secret.txt do?",
+      "options": [
+        "Removes all permissions from secret.txt",
+        "Searches secret.txt for the letters r and h",
+        "Renames secret.txt to a hidden name",
+        "Marks secret.txt as read-only and hidden",
+        "Gives the user full control of secret.txt"
+      ],
+      "correct": 3,
+      "explanation": "В Windows утилита attrib управляет атрибутами файла: +r включает «только чтение» (read-only), а +h делает файл скрытым (hidden)."
+    },
+    {
+      "id": "prep-q07",
+      "topic": "L04",
+      "question": "Which spreadsheet tool removes extra spaces around a value?",
+      "options": [
+        "MEDIAN()",
+        "TRIM()",
+        "Find and Replace",
+        "Remove Duplicates",
+        "Text to Columns"
+      ],
+      "correct": 1,
+      "explanation": "Функция TRIM() удаляет лишние ведущие, завершающие и двойные пробелы внутри текстовой строки."
+    },
+    {
+      "id": "prep-q08",
+      "topic": "L04",
+      "question": "The spreadsheet below is shown in formula view (cells E2, F2 and G2 show their formulas instead of results). What value does G2 show in normal view?",
+      "image": "assets/prep50/image1.png",
+      "options": [
+        "580",
+        "600",
+        "480",
+        "120",
+        "100"
+      ],
+      "correct": 2,
+      "explanation": "Считаем последовательно: E2 = 120 × 5 = 600; F2 = 600 × 20% = 120; G2 = 600 − 120 = 480."
+    },
+    {
+      "id": "prep-q09",
+      "topic": "L04",
+      "question": "In a sales table the same product is written as 'Laptop', 'laptop' and 'Lap-top'. What problem does this cause, and which tool fixes it?",
+      "options": [
+        "One category splits into three groups; fix it with Find and Replace",
+        "SUM ignores these values; fix them with the TRIM() function",
+        "Sorting stops working; fix it by unmerging the header cells",
+        "Every total becomes too high; fix it with Remove Duplicates",
+        "The dates cannot be sorted; fix them with Text to Columns"
+      ],
+      "correct": 0,
+      "explanation": "Разное написание одного товара разбивает одну категорию на три отдельные группы при подсчёте и группировке. Унифицировать написание помогает инструмент Find and Replace."
+    },
+    {
+      "id": "prep-q10",
+      "topic": "L04",
+      "question": "When does a chart need a legend?",
+      "options": [
+        "Always, even when it shows a single data series",
+        "Only when it is a pie chart with many slices",
+        "Only when its vertical axis does not start at zero",
+        "Never, because the chart title replaces the legend",
+        "Only when it shows more than one data series"
+      ],
+      "correct": 4,
+      "explanation": "Легенда нужна только тогда, когда на диаграмме показано более одного ряда данных (series), чтобы различать их. Для одного ряда достаточно заголовка."
+    },
+    {
+      "id": "prep-q11",
+      "topic": "L04",
+      "question": "By mistake, 40 rows of a sales table were pasted twice. What happens to the results?",
+      "options": [
+        "Every total shows the error #REF! until the rows are deleted",
+        "The duplicated cells turn red, and the totals are not changed",
+        "Every total becomes too high, and no error message appears",
+        "The chart stops working, but the totals stay correct",
+        "Only the averages change, while the totals stay correct"
+      ],
+      "correct": 2,
+      "explanation": "Дубликаты строк не вызывают ошибок Excel, но каждый дубликат повторно учитывается в расчётах — все суммы становятся завышенными без предупреждения."
+    },
+    {
+      "id": "prep-q12",
+      "topic": "L04",
+      "question": "A student selected only the Date column of an orders table and sorted it. What happened?",
+      "options": [
+        "The whole table was sorted correctly",
+        "All duplicates were removed automatically",
+        "Nothing changes until the file is saved",
+        "The dates were converted to text",
+        "Only the dates moved, so every row now has the wrong date"
+      ],
+      "correct": 4,
+      "explanation": "Если выделить и отсортировать только один столбец таблицы, переместятся лишь значения в этом столбце, и привязка дат к остальным данным каждой строки нарушится."
+    },
+    {
+      "id": "prep-q13",
+      "topic": "L05",
+      "question": "In the database table students, what does one row represent?",
+      "options": [
+        "The whole entity type Student",
+        "One record — one real student",
+        "One attribute, for example e-mail",
+        "One single value in a cell",
+        "A relationship between two tables"
+      ],
+      "correct": 1,
+      "explanation": "В реляционной базе данных одна строка (кортеж/запись) представляет один конкретный объект сущности — одного студента."
+    },
+    {
+      "id": "prep-q14",
+      "topic": "L05",
+      "question": "A group has many students, and each student belongs to exactly one group (1:N). Where is the foreign key placed?",
+      "options": [
+        "Nowhere, a UNIQUE constraint is used instead",
+        "In students, the 'many' side (students.group_id)",
+        "In groups, the 'one' side (groups.student_id)",
+        "In a junction table with two foreign keys",
+        "In both tables, one foreign key in each"
+      ],
+      "correct": 1,
+      "explanation": "При связи 1:N внешний ключ (foreign key) всегда размещается в таблице на стороне «многие» — то есть students.group_id, ссылаясь на groups.group_id."
+    },
+    {
+      "id": "prep-q15",
+      "topic": "L05",
+      "question": "The column grade is defined as grade INTEGER CHECK (grade BETWEEN 0 AND 100). What happens after UPDATE enrollments SET grade = 150 WHERE student_id = 1; ?",
+      "options": [
+        "Only the first grade of student 1 is changed",
+        "The grade is saved as 150",
+        "The command fails, and the old grades stay",
+        "The grade is saved as NULL",
+        "The grade is saved as 100"
+      ],
+      "correct": 2,
+      "explanation": "Значение 150 нарушает ограничение целостности CHECK (grade BETWEEN 0 AND 100), поэтому СУБД отклонит команду UPDATE и старые оценки не изменятся."
+    },
+    {
+      "id": "prep-q16",
+      "topic": "L05",
+      "question": "The table enrollments is shown below. How many rows does SELECT DISTINCT course_id FROM enrollments; return?",
+      "image": "assets/prep50/image2.png",
+      "options": [
+        "2",
+        "6",
+        "3",
+        "1",
+        "4"
+      ],
+      "correct": 2,
+      "explanation": "Ключевое слово DISTINCT оставляет только уникальные значения. В таблице enrollments встречаются значения course_id: 1, 2 и 3 — всего 3 строки."
+    },
+    {
+      "id": "prep-q17",
+      "topic": "L05",
+      "question": "The table enrollments is shown below. What does the query return? Each row is written as (student_id, grade).",
+      "image": "assets/prep50/image3.png",
+      "code": "SELECT student_id, grade\nFROM enrollments\nWHERE course_id = 2\nORDER BY grade DESC\nLIMIT 2;",
+      "options": [
+        "(3, 95) and (5, 91)",
+        "(4, 73) and (2, 81)",
+        "(1, 88) and (2, 81)",
+        "(5, 91) and (1, 88)",
+        "(5, 91), (1, 88) and (2, 81)"
+      ],
+      "correct": 3,
+      "explanation": "Фильтр WHERE course_id = 2 оставляет строки (1, 88), (2, 81), (4, 73), (5, 91). Сортировка ORDER BY grade DESC и LIMIT 2 возвращают две лучшие оценки: (5, 91) и (1, 88)."
+    },
+    {
+      "id": "prep-q18",
+      "topic": "L05",
+      "question": "Which rows does an INNER JOIN (written simply as JOIN) keep?",
+      "options": [
+        "All rows of the left table, with NULL where there is no pair",
+        "All rows of both tables, whether they are matched or not",
+        "Only the rows that did not find any pair in the other table",
+        "Only the rows that found a matching pair in the other table",
+        "Only the first row of each table, joined into one row"
+      ],
+      "correct": 3,
+      "explanation": "INNER JOIN (или просто JOIN) возвращает только те строки, для которых нашлось совпадение по условию ON в обеих таблицах."
+    },
+    {
+      "id": "prep-q19",
+      "topic": "L06",
+      "question": "What decimal value does the hexadecimal digit D have?",
+      "options": [
+        "14",
+        "13",
+        "12",
+        "4",
+        "16"
+      ],
+      "correct": 1,
+      "explanation": "В шестнадцатеричной системе: A = 10, B = 11, C = 12, D = 13, E = 14, F = 15."
+    },
+    {
+      "id": "prep-q20",
+      "topic": "L06",
+      "question": "Which prefix is written in program code in front of a hexadecimal number?",
+      "options": [
+        "0b",
+        "0h",
+        "0o",
+        "0x",
+        "0d"
+      ],
+      "correct": 3,
+      "explanation": "Префикс 0x обозначает шестнадцатеричные (hex) числа (0b — двоичные, 0o — восьмеричные)."
+    },
+    {
+      "id": "prep-q21",
+      "topic": "L06",
+      "question": "How many hexadecimal digits are needed to write one byte (8 bits)?",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "8",
+        "4"
+      ],
+      "correct": 2,
+      "explanation": "Одна hex-цифра кодирует 4 бита (тетраду/ниббл), поэтому один байт (8 бит) записывается ровно двумя hex-цифрами."
+    },
+    {
+      "id": "prep-q22",
+      "topic": "L06",
+      "question": "Why is an octal number converted to hexadecimal through binary instead of directly?",
+      "options": [
+        "A computer can display only binary numbers on the screen during conversion",
+        "Octal numbers always have more digits than 16, so they must be shortened",
+        "The hexadecimal digits A–F cannot be written in the octal system at all",
+        "A direct conversion between octal and hex works only for even numbers",
+        "An octal digit is 3 bits and a hex digit is 4 bits, so binary connects them"
+      ],
+      "correct": 4,
+      "explanation": "Основания 8 и 16 не являются степенями друг друга, но оба — степени двойки: 1 восьмеричная цифра = 3 бита, 1 hex-цифра = 4 бита. Поэтому двоичная система служит удобным мостом."
+    },
+    {
+      "id": "prep-q23",
+      "topic": "L06",
+      "question": "A student converted 13₁₀ to binary and wrote 1011₂. What mistake was made?",
+      "options": [
+        "The remainders were read from top to bottom instead of bottom-up",
+        "The digit 1 is not allowed in the binary system",
+        "A remainder from 10 to 15 was written with two digits",
+        "The bits were grouped from the left instead of from the right",
+        "The number was divided by 10 instead of by 2"
+      ],
+      "correct": 0,
+      "explanation": "13₁₀: 13÷2=6 (ост.1), 6÷2=3 (ост.0), 3÷2=1 (ост.1), 1÷2=0 (ост.1). Снизу вверх получаем 1101₂, а 1011₂ (11₁₀) получается, если прочитать остатки сверху вниз."
+    },
+    {
+      "id": "prep-q24",
+      "topic": "L06",
+      "question": "Why should the base always be written next to a number such as 101?",
+      "options": [
+        "The same digits have different values: 101₂ = 5, 101₁₀ = 101, 101₁₆ = 257",
+        "The base shows how many digits the number has",
+        "Without the base, the computer cannot decide where to store the number",
+        "Without the base, every number is automatically read as binary",
+        "The base is needed only for numbers greater than 255"
+      ],
+      "correct": 0,
+      "explanation": "Без указания основания запись 101 неоднозначна: 101₂ = 5₁₀, 101₁₀ = 101₁₀, а 101₁₆ = 257₁₀."
+    },
+    {
+      "id": "prep-q25",
+      "topic": "L07",
+      "question": "In binary addition, one column contains 1 + 1 + 1 (two bits and a carry). What is written in this column, and what is carried?",
+      "options": [
+        "Write 0, carry 1",
+        "Write 0, carry 0",
+        "Write 1, carry 0",
+        "Write 3, carry 0",
+        "Write 1, carry 1"
+      ],
+      "correct": 4,
+      "explanation": "В двоичной системе 1 + 1 + 1 = 3₁₀ = 11₂: в текущий разряд записывается 1 и в старший переносится 1."
+    },
+    {
+      "id": "prep-q26",
+      "topic": "L07",
+      "question": "An analyst runs the command file report.docx in a terminal. How does the command determine the file type?",
+      "options": [
+        "It calculates the SHA-256 hash and compares it with a list",
+        "It reads the magic number (the first bytes), not the file name",
+        "It looks only at the extension .docx at the end of the name",
+        "It decodes the whole file from Base64 and reads the text",
+        "It opens the file in Microsoft Word and checks for errors"
+      ],
+      "correct": 1,
+      "explanation": "Утилита file определяет реальный формат файла по его магическим числам (сигнатуре в первых байтах), а не по расширению в имени."
+    },
+    {
+      "id": "prep-q27",
+      "topic": "L07",
+      "question": "Which ASCII codes do the digit characters '0'–'9' have?",
+      "options": [
+        "0x61–0x6A",
+        "0x41–0x4A",
+        "0x20–0x29",
+        "0x30–0x39",
+        "0x00–0x09"
+      ],
+      "correct": 3,
+      "explanation": "В таблице ASCII коды цифр '0'–'9' находятся в диапазоне 0x30–0x39 (48–57 в десятичной). Заглавные буквы начинаются с 0x41 ('A'), строчные — с 0x61 ('a')."
+    },
+    {
+      "id": "prep-q28",
+      "topic": "L07",
+      "question": "How should the string %3Cscript%3E be classified?",
+      "options": [
+        "A SHA-256 hash value",
+        "A file signature (magic number)",
+        "Base64-encoded text",
+        "Encoded text (URL encoding)",
+        "Encrypted text (AES)"
+      ],
+      "correct": 3,
+      "explanation": "Последовательности %3C и %3E — это percent-кодирование (URL encoding) символов '<' и '>'."
+    },
+    {
+      "id": "prep-q29",
+      "topic": "L07",
+      "question": "A string consists of exactly 40 hexadecimal characters (0–9, a–f) and has the fixed length of a hash. Which hash algorithm most likely produced it?",
+      "options": [
+        "AES",
+        "Base64",
+        "MD5",
+        "SHA-1",
+        "SHA-256"
+      ],
+      "correct": 3,
+      "explanation": "40 hex-символов = 160 бит — это фиксированная длина хеша SHA-1 (MD5 даёт 32 символа / 128 бит, SHA-256 — 64 символа / 256 бит)."
+    },
+    {
+      "id": "prep-q30",
+      "topic": "L07",
+      "question": "echo \"Hi!\" | base64 prints SGkhCg==, but echo -n \"Hi!\" | base64 prints SGkh. Why are the results different?",
+      "options": [
+        "Without -n, echo adds a hidden newline (0x0A), which is encoded too",
+        "With -n, the text is encrypted instead of encoded",
+        "base64 adds \"==\" whenever the text contains \"!\"",
+        "With -n, base64 removes the letter \"C\" from the output",
+        "Without -n, the text is hashed with SHA-256"
+      ],
+      "correct": 0,
+      "explanation": "Без флага -n команда echo добавляет в конец символ перевода строки (0x0A), который тоже попадает в кодируемые байты Base64 и меняет результат (добавляется Cg==)."
+    },
+    {
+      "id": "prep-q31",
+      "topic": "L08",
+      "question": "Which devices does a typical home \"Wi-Fi router\" combine in one box?",
+      "options": [
+        "A server, a printer and an access point",
+        "A modem and a hub, without a router or switch",
+        "Only a router, without any other device inside",
+        "A hub, a repeater and a firewall, without a router",
+        "Router, switch and access point (often also a modem)"
+      ],
+      "correct": 4,
+      "explanation": "Типичный домашний Wi-Fi-роутер объединяет в одном корпусе маршрутизатор (router), коммутатор (switch) и беспроводную точку доступа (AP), а часто ещё и модем."
+    },
+    {
+      "id": "prep-q32",
+      "topic": "L08",
+      "question": "What is encapsulation in a layered network model?",
+      "options": [
+        "Encrypting all data with TLS before it is sent",
+        "Removing the headers at the destination, layer by layer",
+        "Splitting one network into several smaller subnets",
+        "Translating domain names into IP addresses",
+        "Adding a header at each layer as data goes down to the cable"
+      ],
+      "correct": 4,
+      "explanation": "Инкапсуляция (encapsulation) — процесс добавления служебного заголовка на каждом уровне сетевой модели при спуске данных сверху вниз к физической среде передачи."
+    },
+    {
+      "id": "prep-q33",
+      "topic": "L08",
+      "question": "A university network has a core switch, a switch in each building and a switch on each floor, to which the PCs are connected. Which topology is this?",
+      "options": [
+        "Tree (extended star)",
+        "Full mesh",
+        "Bus",
+        "Hybrid with a mesh core",
+        "Ring"
+      ],
+      "correct": 0,
+      "explanation": "Иерархия «ядро → здание → этаж → ПК» — классическая древовидная топология (Tree, или расширенная звезда)."
+    },
+    {
+      "id": "prep-q34",
+      "topic": "L08",
+      "question": "A computer with the address 192.168.1.10/24 sends data to 10.0.0.5. Where does it send the data first?",
+      "options": [
+        "To the default gateway (router), because the network parts differ",
+        "Nowhere, because computers in different networks cannot talk",
+        "To the broadcast address 192.168.1.255 of its own network",
+        "Directly to 10.0.0.5 through the switch of its own network",
+        "To the DNS server, which forwards the data to 10.0.0.5"
+      ],
+      "correct": 0,
+      "explanation": "Хост 192.168.1.10/24 принадлежит сети 192.168.1.0, а получатель 10.0.0.5 находится в другой сети, поэтому пакет сначала отправляется на шлюз по умолчанию (default gateway / маршрутизатор)."
+    },
+    {
+      "id": "prep-q35",
+      "topic": "L08",
+      "question": "How is an IPv4 address built?",
+      "options": [
+        "32 bits, written as 4 decimal numbers (octets) from 0 to 255",
+        "16 bits, written as 2 decimal numbers from 0 to 65535",
+        "32 bits, written as 8 hexadecimal digits with colons",
+        "48 bits, written as 6 pairs of hexadecimal digits",
+        "64 bits, written as 8 decimal numbers from 0 to 255"
+      ],
+      "correct": 0,
+      "explanation": "Адрес IPv4 имеет длину 32 бита и записывается в виде четырёх десятичных октетов от 0 до 255 через точку (например, 192.168.1.10)."
+    },
+    {
+      "id": "prep-q36",
+      "topic": "L08",
+      "question": "How do the transport protocols TCP and UDP differ?",
+      "options": [
+        "TCP uses MAC addresses; UDP uses IP addresses",
+        "TCP is fast; UDP is reliable",
+        "TCP works at layer 3; UDP works at layer 2",
+        "TCP is reliable; UDP is fast",
+        "TCP is used only for e-mail; UDP only for websites"
+      ],
+      "correct": 3,
+      "explanation": "TCP ориентирован на надёжность (подтверждения, порядок доставки, контроль ошибок), а UDP жертвует проверками ради минимальных задержек и высокой скорости."
+    },
+    {
+      "id": "prep-q37",
+      "topic": "L08",
+      "question": "Why does an organisation divide its network into subnets?",
+      "options": [
+        "To replace all switches in the network with hubs",
+        "To separate departments, improve security and reduce broadcasts",
+        "To increase the speed of every cable to 10 Gb/s",
+        "To stop using subnet masks in the network",
+        "To give every computer two different IP addresses"
+      ],
+      "correct": 1,
+      "explanation": "Разбиение сети на подсети (subnetting) помогает изолировать отделы, повысить безопасность и ограничить размер широковещательных доменов (broadcast traffic)."
+    },
+    {
+      "id": "prep-q38",
+      "topic": "L09",
+      "question": "A security policy, access rights, staff training and an incident response plan belong to which group of protection measures?",
+      "options": [
+        "Organizational",
+        "Technical (hardware and software)",
+        "Natural",
+        "Physical",
+        "Legal"
+      ],
+      "correct": 0,
+      "explanation": "Политики ИБ, регламенты доступа, обучение персонала и план реагирования на инциденты — это организационные меры защиты."
+    },
+    {
+      "id": "prep-q39",
+      "topic": "L09",
+      "question": "Risk = Threat × Vulnerability × Impact. Which example is a VULNERABILITY?",
+      "options": [
+        "Offline backups",
+        "An unpatched RDP server",
+        "Cyber insurance",
+        "Three days of downtime",
+        "A ransomware group"
+      ],
+      "correct": 1,
+      "explanation": "Необновлённый (unpatched) RDP-сервер — это уязвимость (Vulnerability). Группировка вымогателей — угроза (Threat), а простой — ущерб (Impact)."
+    },
+    {
+      "id": "prep-q40",
+      "topic": "L09",
+      "question": "How does an attacker become a man-in-the-middle using ARP spoofing?",
+      "options": [
+        "He tries thousands of Wi-Fi passwords per minute until he joins the network",
+        "He claims that the router's IP address is at his MAC address, so traffic goes through him",
+        "He registers a domain that looks like the bank's domain and waits for typing errors",
+        "He sends an e-mail with a link to a fake login page that copies the real design",
+        "He floods the router with thousands of requests until it stops forwarding traffic"
+      ],
+      "correct": 1,
+      "explanation": "При ARP-спуфинге злоумышленник рассылает ложные ARP-ответы, привязывая IP-адрес шлюза к своему MAC-адресу, из-за чего трафик жертвы идёт через него (MITM)."
+    },
+    {
+      "id": "prep-q41",
+      "topic": "L09",
+      "question": "Which list gives the six functions of the NIST Cybersecurity Framework 2.0?",
+      "options": [
+        "Govern, Identify, Protect, Detect, Respond, Recover",
+        "Plan, Do, Check, Act, Report, Audit",
+        "Reduce, Transfer, Avoid, Accept, Detect, Recover",
+        "Confidentiality, Integrity, Availability, Authenticity, Non-repudiation, Recovery",
+        "Legal, Organizational, Physical, Technical, People, Process"
+      ],
+      "correct": 0,
+      "explanation": "Шесть функций NIST CSF 2.0: Govern, Identify, Protect, Detect, Respond, Recover (функция Govern добавлена в версии 2.0)."
+    },
+    {
+      "id": "prep-q42",
+      "topic": "L09",
+      "question": "A sniffer captures one HTTP request and one HTTPS request. What can it read?",
+      "options": [
+        "Only the HTTPS request, because HTTP traffic is never captured",
+        "Everything in both requests, including the passwords sent over HTTPS",
+        "Only the MAC addresses of both requests, but no other information",
+        "The content of both requests, but not their MAC, IP or TCP headers",
+        "The MAC, IP and TCP headers of both, but the content only of the HTTP request"
+      ],
+      "correct": 4,
+      "explanation": "Сниффер видит заголовки нижних уровней (MAC, IP, TCP) у обоих запросов, но полезная нагрузка (содержимое) читаема только у незашифрованного HTTP, тогда как HTTPS шифрует данные с помощью TLS."
+    },
+    {
+      "id": "prep-q43",
+      "topic": "L09",
+      "question": "In Wireshark, what does right-click → Follow → TCP Stream do?",
+      "options": [
+        "Encrypts the selected packet so that other analysts cannot read it",
+        "Deletes all packets that are not TCP from the saved capture file",
+        "Starts a new capture on another network interface of the computer",
+        "Shows the whole conversation of that TCP connection as readable text",
+        "Blocks the TCP connection on the computer, like a firewall would do"
+      ],
+      "correct": 3,
+      "explanation": "Функция Follow → TCP Stream в Wireshark собирает все пакеты выбранного TCP-соединения и отображает переписку клиента и сервера в удобном текстовом виде."
+    },
+    {
+      "id": "prep-q44",
+      "topic": "L10",
+      "question": "Which language of a web page defines how the page looks: colours, fonts and layout?",
+      "options": [
+        "SQL",
+        "HTML",
+        "HTTP",
+        "JavaScript",
+        "CSS"
+      ],
+      "correct": 4,
+      "explanation": "CSS (Cascading Style Sheets) отвечает за визуальное оформление веб-страницы: цвета, шрифты, отступы и макет (layout). HTML задаёт структуру, JavaScript — поведение."
+    },
+    {
+      "id": "prep-q45",
+      "topic": "L10",
+      "question": "The page below is opened on a phone whose screen is 500 px wide. How are the three cards arranged?",
+      "code": ".cards { display: flex; gap: 16px; }\n.card  { flex: 1; }\n \n@media (max-width: 600px) {\n  .cards { flex-direction: column; }\n}",
+      "options": [
+        "In one row, equally wide",
+        "One under another (in a column)",
+        "In one row, centred, without gaps",
+        "Hidden, because the screen is too small",
+        "In two rows: two cards and one card"
+      ],
+      "correct": 1,
+      "explanation": "Ширина экрана 500 px попадает под медиазапрос @media (max-width: 600px), который меняет flex-direction на column — карточки выстраиваются друг под другом."
+    },
+    {
+      "id": "prep-q46",
+      "topic": "L10",
+      "question": "The code below gives the error \"menu is null\". What is the bug?",
+      "code": "const menu = document.getElementById(\"#menu\");\nmenu.addEventListener(\"click\", show);",
+      "options": [
+        "const cannot be used for elements",
+        "getElementById takes the id without #: it should be getElementById(\"menu\")",
+        "addEventListener must be written in capital letters",
+        "The event must be called \"onclick\", not \"click\"",
+        "The function name show must be in quotes"
+      ],
+      "correct": 1,
+      "explanation": "Метод document.getElementById() принимает имя id без символа # — нужно писать getElementById(\"menu\"). Символ # используется в querySelector(\"#menu\")."
+    },
+    {
+      "id": "prep-q47",
+      "topic": "L10",
+      "question": "What is the DOM (Document Object Model)?",
+      "options": [
+        "The domain name of a website, for example uni.example",
+        "The list of all HTTP status codes that a server may return",
+        "The web page as a tree of objects that JavaScript can find and change",
+        "A style file that keeps the colours and fonts of the page",
+        "A database that stores all the web pages of a server"
+      ],
+      "correct": 2,
+      "explanation": "DOM (Document Object Model) — программное представление веб-страницы в виде дерева объектов, к которым JavaScript может обращаться и динамически изменять их."
+    },
+    {
+      "id": "prep-q48",
+      "topic": "L10",
+      "question": "What is the OWASP Top 10?",
+      "options": [
+        "An ISO standard that companies are certified against",
+        "A list of the ten fastest programming languages for the web",
+        "A list of the ten most critical web application security risks",
+        "A ranking of the ten most famous computer viruses",
+        "A list of the ten most popular web browsers in the world"
+      ],
+      "correct": 2,
+      "explanation": "OWASP Top 10 — общепризнанный список десяти наиболее критических рисков безопасности веб-приложений."
+    },
+    {
+      "id": "prep-q49",
+      "topic": "L10",
+      "question": "Which two categories appeared for the first time in the OWASP Top 10 (2025)?",
+      "options": [
+        "A03 Software Supply Chain Failures and A10 Mishandling of Exceptional Conditions",
+        "A02 Security Misconfiguration and A04 Cryptographic Failures",
+        "A08 Software or Data Integrity Failures and A09 Security Logging and Alerting Failures",
+        "A06 Insecure Design and A07 Authentication Failures",
+        "A01 Broken Access Control and A05 Injection"
+      ],
+      "correct": 0,
+      "explanation": "В редакции OWASP Top 10 (2025) впервые появились две категории: A03 Software Supply Chain Failures и A10 Mishandling of Exceptional Conditions."
+    },
+    {
+      "id": "prep-q50",
+      "topic": "L10",
+      "question": "Which protocol is used to send e-mail from the sender's app and between mail servers?",
+      "options": [
+        "POP3",
+        "IMAP",
+        "SMTP",
+        "DNS",
+        "HTTP"
+      ],
+      "correct": 2,
+      "explanation": "SMTP (Simple Mail Transfer Protocol) используется для отправки почты от клиента к серверу и пересылки писем между почтовыми серверами (IMAP и POP3 — для получения)."
+    }
+  ]
+}

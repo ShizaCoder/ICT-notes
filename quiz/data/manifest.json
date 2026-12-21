@@ -1,0 +1,28 @@
+{
+  "quizzes": [
+    {
+      "id": "prep50",
+      "number": 1,
+      "title": "Mock ICT Exam Preparation Questions",
+      "subtitle": "Mock_ICT_exam_preparation_questions.docx · Базовый тренировочный тест",
+      "file": "data/mock-prep.json"
+    },
+    {
+      "id": "mock100",
+      "number": 2,
+      "title": "ICT Exam Mock Questions",
+      "subtitle": "ICT exam mock questions.docx · Полный банк экзаменационных вопросов",
+      "file": "data/mock-exam.json"
+    }
+  ],
+  "topics": [
+    { "id": "L03", "number": 3, "title": "Файлы, каталоги и командная строка (CLI & Files)" },
+    { "id": "L04", "number": 4, "title": "Анализ данных в электронных таблицах (Spreadsheets)" },
+    { "id": "L05", "number": 5, "title": "Базы данных и SQL (Databases & SQL)" },
+    { "id": "L06", "number": 6, "title": "Системы счисления (Number Systems)" },
+    { "id": "L07", "number": 7, "title": "Арифметика систем счисления и кодирование (Arithmetic & Encoding)" },
+    { "id": "L08", "number": 8, "title": "Компьютерные сети, протоколы и IP-адресация (Networks & IP)" },
+    { "id": "L09", "number": 9, "title": "Кибербезопасность и анализ трафика (Cybersecurity & Wireshark)" },
+    { "id": "L10", "number": 10, "title": "Веб-технологии, веб-безопасность и e-mail (Web & E-mail)" }
+  ]
+}
